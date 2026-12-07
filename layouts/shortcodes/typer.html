@@ -1,0 +1,9 @@
+{{- /* 注意：本文件末尾不能留换行 —— shortcode 输出会原样进入段落，多余换行在正文里会变成空格 */ -}}
+<span class="typer"
+      data-effect="{{ .Get "effect" | default "scramble" }}"
+      data-text="{{ .Get "text" | default (.Inner | plainify) }}"
+      data-words="{{ .Get "words" | default "" }}"
+      data-speed="{{ .Get "speed" | default "70" }}"
+      data-hold="{{ .Get "hold" | default "1400" }}"
+      data-group="{{ .Get "group" | default "" }}"
+      data-chars="{{ .Get "chars" | default "!#$%&*+<>?@^_{|}~-/\\\\[]=;:§©®°±¶¿¡ªº■□▲△▼▽◆◇●○◎ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎαβγδελμπωθ∞√∑∏∫≈≠≤≥" }}">{{ .Get "text" | default (.Inner | plainify) }}</span>

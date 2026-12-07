@@ -1,0 +1,50 @@
+/* ============================================================
+   typer 打字机/解码特效样式（SCP 档案 + 终端风格）
+   光标：细竖线（正常文本插入符），1px 宽，几乎不占位。
+   反馈：解码中微光 + 锁定瞬间短脉冲。
+   ============================================================ */
+.typer {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.typer-text {
+  transition: text-shadow 0.25s ease, color 0.25s ease;
+}
+
+/* 解码中：低饱和玫瑰微光 */
+.typer.is-typing .typer-text {
+  text-shadow: 0 0 10px rgba(197, 155, 155, 0.38);
+}
+:root[data-theme="light"] .typer.is-typing .typer-text {
+  text-shadow: 0 0 8px rgba(143, 70, 80, 0.22);
+}
+
+/* 锁定瞬间：一记更亮的短脉冲，然后淡回正常 */
+.typer.is-locked .typer-text {
+  text-shadow: 0 0 14px rgba(197, 155, 155, 0.62);
+}
+:root[data-theme="light"] .typer.is-locked .typer-text {
+  text-shadow: 0 0 10px rgba(143, 70, 80, 0.34);
+}
+
+/* 细竖线光标（正常文本插入符样式）：1px 宽，高度跟随文字 */
+.typer-cursor {
+  display: inline-block;
+  width: 1px;
+  height: 0.95em;
+  margin-left: 1px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  opacity: 0.8;
+  animation: typer-blink 1.05s step-end infinite;
+}
+@keyframes typer-blink {
+  50% { opacity: 0; }
+}
+
+/* 减少动态：保留静态文字，不闪 */
+@media (prefers-reduced-motion: reduce) {
+  .typer-cursor { animation: none; }
+  .typer.is-typing .typer-text,
+  .typer.is-locked .typer-text { text-shadow: none; }
+}
