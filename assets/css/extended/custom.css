@@ -1161,19 +1161,17 @@ html {
 
 
 /* ============================================================
-   LA4 INTRO — ARCHIVE BULLETIN
-   Editorial print language: paper, type, rules and measured motion.
-   The authentication flow above remains the source of truth.
+   LA4 INTRO — ARCHIVE DATABASE ACCESS CONSOLE
+   Functional hierarchy first. No decorative sci-fi effects.
    ============================================================ */
 #intro-overlay {
   isolation: isolate;
   display: grid;
   place-items: center;
-  padding: clamp(1rem, 4vw, 3.5rem);
-  background: #292722;
-  color: #28251f;
-  font-family: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
-  transition: opacity .7s ease, visibility .7s ease;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: var(--la4-bg, #0c0c0c);
+  color: var(--la4-fg, #d4d4d4);
+  transition: opacity .55s ease, visibility .55s ease;
 }
 #intro-overlay::before,
 #intro-overlay::after {
@@ -1184,169 +1182,164 @@ html {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  width: min(100%, 920px);
-  min-height: min(720px, calc(100dvh - 5rem));
+  width: min(100%, 900px);
+  min-height: min(700px, calc(100dvh - 5rem));
   margin: auto;
-  padding: clamp(1.25rem, 4vw, 3.25rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
   box-sizing: border-box;
-  overflow: hidden;
-  color: #28251f;
-  background-color: #f1eee5;
-  background-image:
-    linear-gradient(rgba(80, 65, 45, .018) 1px, transparent 1px);
-  background-size: 100% 5px;
-  border-top: 7px solid #7e3435;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, .34);
+  border: 1px solid var(--la4-border, #3a3a3a);
+  border-top: 2px solid var(--la4-accent, #c59b9b);
+  background: var(--la4-surface, #181818);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .18);
   opacity: 0;
-  transform: translateY(8px);
-  animation: intro-paper-in .7s cubic-bezier(.2,.7,.2,1) .08s forwards;
+  transform: translateY(6px);
+  animation: intro-console-in .42s ease-out .06s forwards;
 }
 #intro-masthead {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 0 0 1rem;
-  border-bottom: 3px double #39352e;
+  border-bottom: 1px solid var(--la4-border, #3a3a3a);
 }
 #intro-brand {
   display: flex;
   align-items: center;
-  gap: .9rem;
+  gap: .8rem;
   min-width: 0;
 }
 .intro-brand-mark {
   display: grid;
   place-items: center;
-  width: 3.4rem;
-  height: 3.4rem;
+  width: 2.65rem;
+  height: 2.65rem;
   flex: 0 0 auto;
-  border: 1px solid #7e3435;
-  color: #7e3435;
+  border: 1px solid var(--la4-strong-border, #444);
+  color: var(--la4-accent, #c59b9b);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.5rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: -.08em;
+  letter-spacing: -.04em;
 }
 .intro-brand-copy {
   display: flex;
   flex-direction: column;
   gap: .18rem;
-  color: #28251f;
-  letter-spacing: .02em;
+  min-width: 0;
+  letter-spacing: .04em;
 }
 .intro-brand-copy strong {
-  color: #28251f;
-  font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
-  font-size: clamp(1.15rem, 2.5vw, 1.7rem);
-  font-weight: 700;
-  letter-spacing: .035em;
-  line-height: 1.1;
+  color: var(--la4-title, #eee);
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: .9rem;
+  font-weight: 650;
+  letter-spacing: .08em;
 }
 .intro-brand-copy small {
-  color: #6e675c;
-  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  font-size: .68rem;
-  letter-spacing: .12em;
+  color: var(--la4-muted, #808080);
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: .58rem;
+  letter-spacing: .09em;
 }
 #intro-instance {
-  padding-bottom: .25rem;
-  color: #7e3435;
-  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  font-size: .7rem;
-  letter-spacing: .08em;
+  color: var(--la4-muted, #808080);
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: .62rem;
+  letter-spacing: .04em;
   text-align: right;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 #intro-status-panel {
   position: relative;
-  padding: 1.1rem 0 .8rem;
-  border-bottom: 1px solid #bdb6a8;
+  padding: 1rem 0 .85rem;
+  border-bottom: 1px solid var(--la4-border-soft, #2a2a2a);
 }
 #intro-status-panel::before {
-  content: "本期导读　/　ACCESS REGISTER";
+  content: "SYSTEM STATUS / 系统状态";
   display: block;
-  margin-bottom: .45rem;
-  color: #81796c;
-  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  margin-bottom: .55rem;
+  color: var(--la4-muted, #808080);
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
   font-size: .58rem;
-  letter-spacing: .14em;
+  letter-spacing: .1em;
 }
 #intro-status-line {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: .55rem;
-  color: #4b463e;
-  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  font-size: .78rem;
-  letter-spacing: .045em;
+  color: var(--la4-fg, #d4d4d4);
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: .68rem;
+  letter-spacing: .035em;
 }
 #intro-status-led {
   width: .38rem;
   height: .38rem;
   flex: 0 0 auto;
-  border-radius: 50%;
-  background: #8b3939;
-  transform: translateY(-1px);
+  border-radius: 1px;
+  background: var(--la4-accent, #c59b9b);
 }
 #intro-status-percent {
   margin-left: auto;
-  color: #8b3939;
-  font-family: Georgia, serif;
-  font-size: .82rem;
+  color: var(--la4-muted, #808080);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: .68rem;
   font-variant-numeric: tabular-nums;
 }
 #intro-progress-track {
   height: 2px;
-  margin-top: .65rem;
+  margin-top: .7rem;
   overflow: hidden;
-  background: #d8d1c4;
+  background: var(--la4-border-soft, #2a2a2a);
 }
 #intro-progress-bar {
   width: 0;
   height: 100%;
-  background: #8b3939;
-  transition: width .3s ease;
+  background: var(--la4-accent, #c59b9b);
+  transition: width .24s linear;
 }
 #intro-terminal {
   flex: 1;
   width: 100%;
   max-width: none;
   min-height: 14rem;
-  margin: 0;
-  padding: 1.4rem 0 1.25rem;
-  color: #353129;
+  margin: 1rem 0;
+  padding: 1.2rem 1.25rem;
+  box-sizing: border-box;
+  border: 1px solid var(--la4-border-soft, #2a2a2a);
+  background: var(--la4-terminal-bg, #050505);
+  color: var(--la4-terminal-fg, #fff);
   font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: clamp(.72rem, .88vw, .82rem);
-  line-height: 1.9;
+  font-size: clamp(.72rem, .86vw, .82rem);
+  line-height: 1.85;
   text-shadow: none;
   overflow-wrap: anywhere;
 }
 #intro-input-line {
   display: flex;
   align-items: baseline;
-  margin-top: .8rem;
-  padding: .65rem .1rem .45rem;
+  margin-top: .75rem;
+  padding: .55rem 0 .35rem;
   border: 0;
-  border-bottom: 1px solid #8b3939;
+  border-bottom: 1px solid var(--la4-accent, #c59b9b);
   background: transparent;
   box-shadow: none;
 }
 #intro-prompt {
-  color: #8b3939;
-  font-family: Georgia, serif;
-  font-weight: 700;
+  color: var(--la4-accent, #c59b9b);
+  font-family: "IBM Plex Mono", Consolas, monospace;
 }
 #intro-input {
-  color: #28251f;
+  color: var(--la4-terminal-fg, #fff);
   font-family: "IBM Plex Mono", Consolas, monospace;
-  caret-color: #8b3939;
+  caret-color: var(--la4-accent, #c59b9b);
 }
 #intro-input:focus {
   outline: none;
 }
 #intro-cursor {
-  background: #8b3939;
+  background: var(--la4-accent, #c59b9b);
   box-shadow: none;
 }
 #intro-footer {
@@ -1355,86 +1348,82 @@ html {
   justify-content: space-between;
   gap: 1rem;
   padding: .8rem 0 0;
-  border-top: 3px double #39352e;
-  color: #81796c;
-  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  font-size: .62rem;
-  letter-spacing: .06em;
+  border-top: 1px solid var(--la4-border, #3a3a3a);
+  color: var(--la4-muted, #808080);
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: .58rem;
+  letter-spacing: .045em;
 }
 #intro-speed-toggle {
-  padding: .28rem 0;
-  border: 0;
-  border-bottom: 1px solid #aaa292;
-  border-radius: 0;
+  padding: .3rem .55rem;
+  border: 1px solid var(--la4-border, #3a3a3a);
+  border-radius: 2px;
   background: transparent;
-  color: #655d51;
+  color: var(--la4-menu, #909090);
   font: inherit;
-  letter-spacing: .04em;
+  letter-spacing: .035em;
   cursor: pointer;
-  transition: color .18s ease, border-color .18s ease;
+  transition: border-color .16s ease, color .16s ease, background-color .16s ease;
 }
 #intro-speed-toggle:hover,
 #intro-speed-toggle:focus-visible {
-  border-color: #8b3939;
-  color: #8b3939;
-  background: transparent;
+  border-color: var(--la4-accent, #c59b9b);
+  color: var(--la4-title, #eee);
+  background: var(--la4-hover-bg, #111);
   outline: none;
 }
 #intro-speed-toggle:disabled {
-  color: #aaa292;
-  border-color: #d2ccbf;
+  color: var(--la4-dim, #606060);
   cursor: default;
 }
 #intro-overlay.fade-out #intro-frame {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   opacity: 0;
-  transition: opacity .55s ease, transform .55s ease;
+  transition: opacity .4s ease, transform .4s ease;
 }
-@keyframes intro-paper-in {
+@keyframes intro-console-in {
   to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 600px) {
   #intro-overlay {
     display: block;
-    padding: .7rem;
+    padding: .65rem;
   }
   #intro-frame {
-    min-height: calc(100dvh - 1.4rem);
-    padding: 1.1rem;
+    min-height: calc(100dvh - 1.3rem);
+    padding: 1rem;
   }
-  #intro-masthead {
-    align-items: flex-start;
+  #intro-brand {
+    gap: .6rem;
   }
   .intro-brand-mark {
-    width: 2.55rem;
-    height: 2.55rem;
-    font-size: 1.2rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: .95rem;
   }
   .intro-brand-copy strong {
-    font-size: 1.12rem;
+    font-size: .76rem;
   }
   .intro-brand-copy small {
-    font-size: .53rem;
-    letter-spacing: .06em;
+    font-size: .49rem;
+    letter-spacing: .035em;
   }
   #intro-instance {
-    max-width: 34%;
-    white-space: normal;
-    font-size: .58rem;
+    max-width: 38%;
+    font-size: .52rem;
     line-height: 1.5;
   }
   #intro-status-line {
-    font-size: .7rem;
+    font-size: .62rem;
   }
   #intro-terminal {
     min-height: 12rem;
-    padding: 1rem 0;
-    font-size: .68rem;
+    padding: 1rem .8rem;
+    font-size: .66rem;
     line-height: 1.8;
   }
   #intro-footer {
-    align-items: flex-start;
-    font-size: .53rem;
+    font-size: .5rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
