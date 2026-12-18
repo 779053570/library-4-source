@@ -16,7 +16,6 @@ enableRobotsTXT = true
   fuseOpts = { isCaseSensitive = false, minMatchCharLength = 2, shouldSort = true }
   description = '千页成书，万言叙事。'
   ShowReadingTime = true
-  # 关掉文章底部那排分享图标（X / LinkedIn / Reddit / Facebook / WhatsApp / Telegram / HN）
   ShowShareButtons = false
   ShowBreadCrumbs = true
 
@@ -24,28 +23,33 @@ enableRobotsTXT = true
   Title = "library-a4 加载完毕"
   Content = "欢迎回来,■■"
 
-# 主导航：使用现有 Hugo section 路径，不改动任何档案源文件。
+# 主导航使用稳定且唯一的 identifier，避免与分类/标签页面标题冲突。
 [[menu.main]]
+  identifier = "nav-case-files"
   name = "事相档案"
   url = "/Case%20File/"
   weight = 10
 
 [[menu.main]]
+  identifier = "nav-characters"
   name = "人物档案"
   url = "/Character/"
   weight = 20
 
 [[menu.main]]
+  identifier = "nav-settings"
   name = "设定资料"
   url = "/Settings/"
   weight = 30
 
 [[menu.main]]
+  identifier = "nav-timeline"
   name = "时间线"
   url = "/Timeline/"
   weight = 40
 
 [[menu.main]]
+  identifier = "search"
   name = "档案检索"
   url = "/search/"
   weight = 50
@@ -56,4 +60,4 @@ enableRobotsTXT = true
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
-      unsafe = true   # 允许文章中嵌入安全 HTML
+      unsafe = true
