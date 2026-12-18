@@ -94,3 +94,71 @@ test('core archive interfaces have no detected WCAG A/AA violations', async ({ p
     expect(results.violations, `${route} accessibility violations:\n${summary}`).toEqual([]);
   }
 });
+
+
+test('extended archive journey has no detected WCAG A/AA violations', async ({ page }) => {
+  await page.addInitScript(() => {
+    try { sessionStorage.setItem('intro-done', 'true'); } catch (_) {}
+  });
+
+  const routes = ['/', '/categories/', '/search/'];
+
+  await page.goto('/categories/');
+  const firstTerm = page.locator('.a4-taxonomy-card').first();
+  await expect(firstTerm).toBeVisible();
+  const termHref = await firstTerm.getAttribute('href');
+  expect(termHref).toBeTruthy();
+  routes.push(termHref);
+
+  await page.goto('/');
+  const firstPublicRecord = page.locator('.a4-recent-item').first();
+  await expect(firstPublicRecord).toBeVisible();
+  const recordHref = await firstPublicRecord.getAttribute('href');
+  expect(recordHref).toBeTruthy();
+  routes.push(recordHref);
+
+  for (const route of routes) {
+    await page.goto(route);
+    await expect(page.locator('main').first()).toBeVisible();
+
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+      .analyze();
+
+    const summary = results.violations.map((violation) => {
+      const targets = violation.nodes.slice(0, 4).map((node) => node.target.join(' ')).join('; ');
+      return `${violation.id} (${violation.impact}): ${violation.help} [${targets}]`;
+    }).join('\\n');
+
+    expect(results.violations, `${route} accessibility violations:\\n${summary}`).toEqual([]);
+  }
+});
+
+test('home, search, taxonomy and archive pages fit mobile, tablet and desktop viewports', async ({ page }) => {
+  const routes = ['/', '/search/', '/categories/'];
+
+  await page.goto('/categories/');
+  const firstTerm = page.locator('.a4-taxonomy-card').first();
+  await expect(firstTerm).toBeVisible();
+  routes.push(await firstTerm.getAttribute('href'));
+
+  await page.goto('/');
+  const firstPublicRecord = page.locator('.a4-recent-item').first();
+  await expect(firstPublicRecord).toBeVisible();
+  routes.push(await firstPublicRecord.getAttribute('href'));
+
+  for (const width of [390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of routes) {
+      await page.goto(route);
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth
+      }));
+      expect(
+        dimensions.document,
+        `Horizontal overflow at ${width}px on ${route}`
+      ).toBeLessThanOrEqual(dimensions.viewport + 1);
+    }
+  }
+});
