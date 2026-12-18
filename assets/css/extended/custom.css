@@ -1160,23 +1160,23 @@ html {
 }
 
 
-/* ===== LA4 animated identity mark: procedural SVG, no image assets ===== */
+/* ===== LA4 geometric identity seal: solid procedural SVG ===== */
 #intro-overlay {
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 50% 48%, rgba(48, 65, 83, .22) 0%, rgba(12, 17, 24, .08) 36%, transparent 68%),
+    radial-gradient(ellipse at 50% 48%, rgba(48, 65, 83, .2) 0%, rgba(12, 17, 24, .06) 38%, transparent 70%),
     var(--la4-terminal-bg);
 }
 #intro-identity-mark {
   position: fixed;
   z-index: -1;
   inset: 50% auto auto 50%;
-  width: min(76vmin, 760px);
-  height: min(76vmin, 760px);
+  width: min(70vmin, 680px);
+  height: min(70vmin, 680px);
   transform: translate(-50%, -50%);
   pointer-events: none;
   overflow: visible;
-  opacity: .7;
+  opacity: .62;
   color: #9eb6c9;
 }
 #intro-identity-mark svg {
@@ -1185,77 +1185,52 @@ html {
   height: 100%;
   overflow: visible;
 }
-#intro-identity-mark .mark-halo {
+#intro-identity-mark .seal-ring {
   fill: none;
   stroke: currentColor;
-  stroke-width: .35;
-  opacity: .14;
+  stroke-width: 13;
+  opacity: .78;
 }
-#intro-identity-mark .mark-orbit {
-  fill: none;
+#intro-identity-mark .seal-arms {
+  fill: currentColor;
+  opacity: .7;
+  transform-box: view-box;
+  transform-origin: 300px 300px;
+  animation: la4-seal-turn 54s linear infinite;
+}
+#intro-identity-mark .seal-core {
+  fill: currentColor;
+  opacity: .16;
   stroke: currentColor;
-  stroke-width: 1.15;
-  stroke-linecap: round;
-  stroke-dasharray: 2 9 42 12;
-  opacity: .62;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: la4-orbit-spin 42s linear infinite;
+  stroke-width: 8;
+  stroke-linejoin: round;
 }
-#intro-identity-mark .mark-orbit.alt {
-  stroke-width: .65;
-  stroke-dasharray: 1 5 18 8;
-  opacity: .34;
-  animation: la4-orbit-reverse 58s linear infinite;
-}
-#intro-identity-mark .mark-core {
-  fill: rgba(158, 182, 201, .045);
-  stroke: currentColor;
-  stroke-width: 1.1;
-  opacity: .72;
-}
-#intro-identity-mark .mark-glyph {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: square;
-  stroke-linejoin: bevel;
-  opacity: .8;
-}
-#intro-identity-mark .mark-node {
+#intro-identity-mark .seal-cut {
   fill: var(--la4-terminal-bg);
-  stroke: currentColor;
-  stroke-width: 1.1;
+  opacity: .9;
 }
-#intro-identity-mark .mark-crosshair {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: .55;
-  opacity: .3;
+#intro-identity-mark .seal-center {
+  fill: currentColor;
+  opacity: .85;
 }
 #intro-terminal {
   position: relative;
   z-index: 1;
   text-shadow: 0 1px 8px rgba(0, 0, 0, .3);
 }
-@keyframes la4-orbit-spin {
-  from { transform: rotate(0deg) rotateX(64deg); }
-  to { transform: rotate(360deg) rotateX(64deg); }
-}
-@keyframes la4-orbit-reverse {
-  from { transform: rotate(360deg) rotateY(68deg); }
-  to { transform: rotate(0deg) rotateY(68deg); }
+@keyframes la4-seal-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 @media (max-width: 600px) {
   #intro-identity-mark {
-    width: min(94vmin, 560px);
-    height: min(94vmin, 560px);
-    opacity: .48;
+    width: min(88vmin, 520px);
+    height: min(88vmin, 520px);
+    opacity: .42;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #intro-identity-mark .mark-orbit,
-  #intro-identity-mark .mark-orbit.alt {
+  #intro-identity-mark .seal-arms {
     animation: none;
   }
 }
