@@ -55,3 +55,39 @@
     start();
   }
 })();
+
+
+/* Desktop record-index pointer tracking; no listeners or effects on touch devices. */
+(() => {
+  if (!window.matchMedia) return;
+  const desktopPointer = window.matchMedia(
+    '(min-width: 701px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+  );
+  if (!desktopPointer.matches) return;
+
+  const bindRecordRows = () => {
+    const main = document.querySelector('.main');
+    if (!main) return;
+
+    main.addEventListener('pointermove', (event) => {
+      const row = event.target.closest('.post-entry');
+      if (!row || !main.contains(row)) return;
+      const rect = row.getBoundingClientRect();
+      row.style.setProperty('--record-pointer-x', (event.clientX - rect.left) + 'px');
+      row.style.setProperty('--record-pointer-y', (event.clientY - rect.top) + 'px');
+    }, { passive: true });
+
+    main.addEventListener('pointerleave', () => {
+      main.querySelectorAll('.post-entry').forEach((row) => {
+        row.style.removeProperty('--record-pointer-x');
+        row.style.removeProperty('--record-pointer-y');
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindRecordRows, { once: true });
+  } else {
+    bindRecordRows();
+  }
+})();
