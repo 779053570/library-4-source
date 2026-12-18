@@ -1,4 +1,8 @@
-<script src="{{ "js/intro.js" | relURL }}"></script>
-<script src="{{ "js/access-control.js" | relURL }}"></script>
-<script src="{{ "js/inline-colmod.js" | relURL }}"></script>
-<script src="{{ "js/typer.js" | relURL }}"></script>
+{{- if eq .RelPermalink "/search/" }}
+<link rel="stylesheet" href="{{ "pagefind/pagefind-component-ui.css" | relURL }}">
+<script type="module" src="{{ "pagefind/pagefind-component-ui.js" | relURL }}"></script>
+{{- end }}
+<script defer src="{{ "js/intro.js" | relURL }}"></script>
+<script defer src="{{ "js/access-control.js" | relURL }}"></script>
+<script defer src="{{ "js/inline-colmod.js" | relURL }}"></script>
+<script defer src="{{ "js/typer.js" | relURL }}"></script>
