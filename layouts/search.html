@@ -33,4 +33,36 @@
     <p class="a4-noscript-notice">全文检索需要启用 JavaScript。你仍然可以通过上方的分类索引和标签索引浏览档案。</p>
   </noscript>
 </main>
+
+<script type="module">
+  const queryParams = new URLSearchParams(window.location.search);
+  const initialQuery = (queryParams.get('q') || queryParams.get('s') || '').trim();
+
+  async function connectSearchUrl() {
+    await customElements.whenDefined('pagefind-input');
+    const manager = window.PagefindComponents?.getInstanceManager();
+    if (!manager) return;
+
+    const instance = manager.getInstance('default');
+    instance.on('search', (term) => {
+      const url = new URL(window.location.href);
+      const value = String(term || '').trim();
+      if (value) url.searchParams.set('q', value);
+      else url.searchParams.delete('q');
+      url.searchParams.delete('s');
+      window.history.replaceState({}, '', url);
+    });
+
+    if (initialQuery) {
+      await instance.triggerLoad();
+      instance.triggerSearch(initialQuery);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', connectSearchUrl, { once: true });
+  } else {
+    connectSearchUrl();
+  }
+</script>
 {{ end }}
