@@ -934,3 +934,107 @@ html {
     transform: translateY(-1px) scale(.995);
   }
 }
+
+
+/* ============================================================
+   LA4 RECORD INDEX — prototype
+   Database-style rows: fixed metadata columns, no decorative cards.
+   Scoped to list entries; long-form record pages remain untouched.
+   ============================================================ */
+.main .post-entry {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.9fr) minmax(0, 1.65fr) minmax(8rem, 0.55fr);
+  align-items: center;
+  column-gap: 1.5rem;
+  row-gap: 0.35rem;
+  padding: 1rem 0.85rem;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--la4-border-soft);
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 160ms ease, padding 160ms ease;
+}
+.main .post-entry:first-of-type {
+  border-top: 1px solid var(--la4-border-soft);
+}
+.main .post-entry:hover {
+  padding-left: 1.1rem;
+  padding-right: 0.6rem;
+  background: var(--la4-hover-bg);
+}
+.main .post-entry .entry-header {
+  min-width: 0;
+  margin: 0;
+}
+.main .post-entry .entry-header h2 {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+.main .post-entry .entry-header a {
+  color: var(--la4-title);
+  text-decoration: none;
+}
+.main .post-entry .entry-header a:hover {
+  color: var(--la4-accent-strong);
+}
+.main .post-entry .entry-content {
+  min-width: 0;
+  margin: 0;
+  color: var(--la4-muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+.main .post-entry .entry-content p {
+  margin: 0;
+}
+.main .post-entry .entry-footer {
+  min-width: 0;
+  margin: 0;
+  color: var(--la4-dim);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: right;
+}
+.main .post-entry .entry-footer a {
+  color: inherit;
+}
+.main .post-entry .entry-link {
+  display: none;
+}
+
+/* Compact table-like rhythm on narrow screens */
+@media (max-width: 700px) {
+  .main .post-entry {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    padding: 0.85rem 0.5rem;
+  }
+  .main .post-entry .entry-header {
+    grid-column: 1;
+  }
+  .main .post-entry .entry-content {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 0.78rem;
+  }
+  .main .post-entry .entry-footer {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .main .post-entry:hover {
+    padding-left: 0.75rem;
+    padding-right: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main .post-entry {
+    transition: none;
+  }
+}
