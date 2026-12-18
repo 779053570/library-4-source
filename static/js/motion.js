@@ -25,8 +25,8 @@
 
   const revealSelector = [
     '.home-info', '.home-search', '.index-section-card', '.recent-header',
-    '.post-header', '.post-content > *', '.post-entry', '.terms-tags li',
-    '.search-result', '.index-result', '.footer', '.toc'
+    '.post-entry', '.terms-tags li',
+    '.search-result', '.index-result', '.footer'
   ].join(',');
 
   const reveal = (root = document) => {
