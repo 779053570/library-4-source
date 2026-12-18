@@ -765,3 +765,113 @@ body:has(.home-index) .footer {
   color: var(--home-ink);
   border-color: var(--home-ink);
 }
+
+
+/* ============================================================
+   Motion layer — transitions only. Palette, typography and geometry
+   remain controlled by the existing theme variables and rules.
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: la4-page-out 180ms ease both;
+  }
+  ::view-transition-new(root) {
+    animation: la4-page-in 360ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes la4-page-out {
+    to { opacity: 0; filter: blur(2px); }
+  }
+  @keyframes la4-page-in {
+    from { opacity: 0; filter: blur(3px); }
+    to { opacity: 1; filter: blur(0); }
+  }
+
+  .motion-ready .motion-reveal {
+    opacity: 0;
+    transform: translateY(13px);
+    filter: blur(2px);
+    transition:
+      opacity 520ms ease,
+      transform 620ms cubic-bezier(.2,.7,.2,1),
+      filter 620ms ease;
+    transition-delay: var(--motion-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  .motion-ready .motion-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  .index-section-card,
+  .post-entry,
+  .terms-tags a,
+  #menu a,
+  .home-more-link,
+  .post-content a,
+  .index-result-link {
+    transition:
+      color 220ms ease,
+      border-color 260ms ease,
+      background-color 260ms ease,
+      transform 260ms cubic-bezier(.2,.7,.2,1),
+      opacity 220ms ease;
+  }
+  .index-section-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .index-section-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 20%, color-mix(in srgb, var(--la4-fg) 7%, transparent) 48%, transparent 76%);
+    transform: translateX(-130%);
+    transition: transform 650ms cubic-bezier(.2,.7,.2,1);
+  }
+  .index-section-card:hover {
+    transform: translateY(-3px);
+  }
+  .index-section-card:hover::after {
+    transform: translateX(130%);
+  }
+  .post-entry:hover {
+    transform: translateX(3px);
+  }
+  .home-search-input,
+  .search-page-input {
+    transition: border-color 220ms ease, box-shadow 220ms ease;
+  }
+  .home-search-input:focus,
+  .search-page-input:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--la4-accent) 12%, transparent);
+  }
+  .post-content img,
+  .post-cover img {
+    transition: filter 350ms ease, transform 500ms cubic-bezier(.2,.7,.2,1);
+  }
+  .post-content img:hover {
+    filter: contrast(1.025);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .motion-ready .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
