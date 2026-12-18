@@ -1,0 +1,33 @@
+/* LIBRARY A4 / archive detail presentation */
+.a4-archive-page { max-width: 900px; }
+.a4-archive-header { margin: 2.4rem 0 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--a4-line-strong); }
+.a4-archive-kicker { display:flex; justify-content:space-between; gap:1rem; margin-bottom:1rem; color:var(--a4-dim); font: .64rem monospace; letter-spacing:.16em; }
+.a4-archive-header .breadcrumbs { margin: 0 0 1.2rem; color:var(--a4-dim); font-size:.72rem; }
+.a4-archive-header .post-title { max-width: 780px; font-size:clamp(2rem,5vw,3.25rem); line-height:1.25; letter-spacing:.035em; font-weight:550; }
+.a4-archive-header .post-description { max-width:720px; margin-top:.8rem; color:var(--a4-muted); line-height:1.8; }
+.a4-archive-meta { display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; margin-top:1.8rem; padding:.9rem 0; border-top:1px solid var(--a4-line); border-bottom:1px solid var(--a4-line); }
+.a4-archive-meta > span { display:flex; flex-direction:column; gap:.3rem; color:var(--a4-ink); font-size:.78rem; }
+.a4-archive-meta small, .a4-archive-taxonomy small { color:var(--a4-dim); font: .62rem monospace; letter-spacing:.1em; }
+.a4-level-label { color:var(--a4-accent); font: .72rem monospace; font-weight:600; letter-spacing:.08em; }
+.a4-archive-taxonomy { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin-top:.85rem; color:var(--a4-muted); font-size:.72rem; }
+.a4-archive-taxonomy small { margin-right:.3rem; }
+.a4-archive-taxonomy a { padding:.2rem .5rem; border:1px solid var(--a4-line); color:var(--a4-muted); text-decoration:none; }
+.a4-archive-taxonomy a:hover { border-color:var(--a4-accent); color:var(--a4-accent-bright); }
+.a4-archive-content { color:var(--a4-ink); line-height:1.9; }
+.a4-archive-content img { max-width:100%; height:auto; }
+.a4-archive-toc { margin:1.5rem 0; border:1px solid var(--a4-line); background:var(--a4-panel); }
+.a4-archive-toc summary { padding:.8rem 1rem; color:var(--a4-muted); cursor:pointer; }
+.a4-archive-toc #TableOfContents { padding:0 1rem 1rem; font-size:.82rem; }
+.a4-access-notice { margin:2rem 0; padding:2rem; border:1px solid var(--a4-accent); background:var(--a4-panel); display:flex; flex-direction:column; gap:.7rem; }
+.a4-access-eyebrow { color:var(--a4-accent); font: .65rem monospace; letter-spacing:.18em; }
+.a4-access-notice strong { color:var(--a4-ink); font-size:1.2rem; font-weight:550; }
+.a4-access-notice p { margin:0; color:var(--a4-muted); font-size:.85rem; }
+.a4-access-notice small { color:var(--a4-dim); font-size:.68rem; line-height:1.7; }
+.a4-back-to-index { display:inline-block; margin-top:1rem; color:var(--a4-muted); font-size:.78rem; text-decoration:none; }
+.a4-back-to-index:hover { color:var(--a4-accent-bright); }
+.a4-archive-content[hidden] { display:none !important; }
+@media (max-width:600px) {
+  .a4-archive-kicker { flex-direction:column; gap:.35rem; }
+  .a4-archive-meta { gap:1rem 1.4rem; }
+  .a4-access-notice { padding:1.2rem; }
+}

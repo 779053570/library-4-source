@@ -1,48 +1,56 @@
 {{- define "main" }}
-  <!-- 输出本页需要的权限等级 -->
-  <meta name="access-level" content="{{ .Params.access_level | default 0 }}">
-
-  <article class="post-single">
-    <header class="post-header">
+<main class="main a4-archive-page">
+  <article class="post-single a4-archive">
+    <header class="post-header a4-archive-header">
+      <div class="a4-archive-kicker">
+        <span>LIBRARY A4 / ARCHIVE RECORD</span>
+        {{ with .Section }}<span>{{ upper . }}</span>{{ end }}
+      </div>
       {{ partial "breadcrumbs.html" . }}
       <h1 class="post-title">{{ .Title }}</h1>
       {{- if .Description }}
       <div class="post-description">{{ .Description }}</div>
       {{- end }}
-      {{- if not (.Param "hideMeta") }}
-      <div class="post-meta">
-        {{- partial "post_meta.html" . -}}
-        {{- partial "translation_list.html" . -}}
-        {{- partial "edit_post.html" . -}}
-        {{- partial "post_canonical.html" . -}}
+      <div class="a4-archive-meta">
+        <span><small>收录日期</small><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></span>
+        <span><small>预计阅读</small>{{ .ReadingTime }} 分钟</span>
+        <span><small>访问等级</small><strong class="a4-level-label" data-level="{{ .Params.access_level | default 0 }}">LEVEL {{ .Params.access_level | default 0 }}</strong></span>
       </div>
+      {{- with .Params.categories }}
+      <div class="a4-archive-taxonomy"><small>分类</small>{{ range . }}<a href="{{ "categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}</div>
+      {{- end }}
+      {{- with .Params.tags }}
+      <div class="a4-archive-taxonomy"><small>标签</small>{{ range . }}<a href="{{ "tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}</div>
       {{- end }}
     </header>
+
     {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
     {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
+
     {{- if (.Param "ShowToc") }}
-    <div class="toc">
-      <details {{ if (.Param "TocOpen") }} open {{ end }}>
-        <summary accesskey="c" title="(Alt + C)">{{ i18n "toc" | default "Table of Contents" }}</summary>
+    <aside class="toc a4-archive-toc">
+      <details {{ if (.Param "TocOpen") }}open{{ end }}>
+        <summary accesskey="c" title="(Alt + C)">{{ i18n "toc" | default "目录" }}</summary>
         {{ .TableOfContents }}
       </details>
-    </div>
+    </aside>
     {{- end }}
-    <div class="post-content">
+
+    <div class="post-content a4-archive-content">
       {{ .Content }}
     </div>
-    <footer class="post-footer">
+
+    <footer class="post-footer a4-archive-footer">
       {{- if .Params.tags }}
       <ul class="post-tags">
         {{- range .Params.tags }}
-        <li><a href="{{ "tags/" | absLangURL }}{{ . | urlize }}">{{ . }}</a></li>
+        <li><a href="{{ "tags/" | relURL }}{{ . | urlize }}">{{ . }}</a></li>
         {{- end }}
       </ul>
       {{- end }}
       {{- partial "post_nav_links.html" . }}
-      {{- if (and .Site.Params.ShowShareButtons (ne .Params.disableShare true)) }}
-      {{- partial "share_icons.html" . }}
-      {{- end }}
+      <a class="a4-back-to-index" href="{{ .CurrentSection.RelPermalink }}">返回{{ .CurrentSection.Title }}索引 ↗</a>
     </footer>
   </article>
+</main>
 {{- end }}
