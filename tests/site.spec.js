@@ -19,6 +19,15 @@ test('taxonomy terms resolve to real term pages', async ({ page }) => {
   await expect(page.locator('.a4-index-shortcuts a[href="/search/"]')).toBeVisible();
 });
 
+test('search restores a shareable query parameter', async ({ page }) => {
+  await page.goto('/search/?q=%E7%A4%BC%E7%89%A9');
+  await expect(page.locator('pagefind-input')).toBeVisible();
+  await expect.poll(async () => page.locator('pagefind-input').evaluate((element) => {
+    return element.shadowRoot?.querySelector('input')?.value || '';
+  })).toBe('礼物');
+  await expect.poll(async () => new URL(page.url()).searchParams.get('q')).toBe('礼物');
+});
+
 test('Pagefind returns public Chinese archive records but not restricted records', async ({ page }) => {
   await page.goto('/search/');
   await expect(page.locator('pagefind-input')).toBeVisible();
