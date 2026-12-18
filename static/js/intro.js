@@ -136,11 +136,6 @@ document.addEventListener('DOMContentLoaded', function() {
   // ================= 构建DOM =================
   const overlay = document.createElement('div');
   overlay.id = 'intro-overlay';
-  const logo = document.createElement('div');
-  logo.id = 'intro-identity-mark';
-  logo.setAttribute('aria-hidden', 'true');
-  logo.innerHTML = '<svg viewBox="0 0 600 600" role="presentation" focusable="false"><circle class="seal-ring" cx="300" cy="300" r="232"/><g class="seal-arms"><path d="M300 91L350 180H326V248H274V180H250Z"/><path d="M300 91L350 180H326V248H274V180H250Z" transform="rotate(120 300 300)"/><path d="M300 91L350 180H326V248H274V180H250Z" transform="rotate(240 300 300)"/></g><path class="seal-core" d="M300 220L369 260V340L300 380L231 340V260Z"/><path class="seal-cut" d="M300 252L342 276V324L300 348L258 324V276Z"/><circle class="seal-center" cx="300" cy="300" r="13"/></svg>';
-  overlay.appendChild(logo);
   const terminal = document.createElement('div');
   terminal.id = 'intro-terminal';
   overlay.appendChild(terminal);
