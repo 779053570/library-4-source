@@ -507,3 +507,11 @@
 @media (max-width: 540px) {
   .a4-index-empty { padding: 1.1rem 1rem; }
 }
+
+
+/* Balance the five homepage collections into a deliberate desktop catalogue. */
+@media (min-width: 901px) {
+  .a4-collection-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
