@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { AxeBuilder } = require('@axe-core/playwright');
 
 test('homepage exposes archive collections and a search route', async ({ page }) => {
   await page.goto('/');
@@ -70,4 +71,26 @@ test('mobile homepage does not introduce horizontal page overflow', async ({ pag
     document: document.documentElement.scrollWidth
   }));
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport + 1);
+});
+
+test('core archive interfaces have no detected WCAG A/AA violations', async ({ page }) => {
+  await page.addInitScript(() => {
+    try { sessionStorage.setItem('intro-done', 'true'); } catch (_) {}
+  });
+
+  for (const route of ['/', '/categories/', '/search/']) {
+    await page.goto(route);
+    await expect(page.locator('main')).toBeVisible();
+
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+      .analyze();
+
+    const summary = results.violations.map((violation) => {
+      const targets = violation.nodes.slice(0, 4).map((node) => node.target.join(' ')).join('; ');
+      return `${violation.id} (${violation.impact}): ${violation.help} [${targets}]`;
+    }).join('\n');
+
+    expect(results.violations, `${route} accessibility violations:\n${summary}`).toEqual([]);
+  }
 });
