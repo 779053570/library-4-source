@@ -1,0 +1,115 @@
+/* VFTS 3521-G / record identity pass
+   Give each archive family a quiet, semantic accent without changing source
+   records, templates, access behavior, or the shared institutional layout. */
+
+.a4-archive {
+  --a4-accent: #bd898b;
+  --a4-accent-bright: #dfada8;
+  --a4-accent-wash: rgba(189, 137, 139, .09);
+}
+
+.a4-archive .a4-archive-header {
+  border-top: 2px solid var(--a4-accent);
+  background:
+    linear-gradient(135deg, var(--a4-accent-wash), transparent 58%),
+    linear-gradient(135deg, var(--a4-panel) 0%, color-mix(in srgb, var(--a4-panel) 68%, transparent) 62%, transparent 100%);
+}
+
+.a4-archive .a4-archive-kicker-section {
+  border-color: color-mix(in srgb, var(--a4-accent) 42%, var(--a4-line));
+  background: var(--a4-accent-wash);
+  color: var(--a4-accent-bright);
+}
+
+.a4-archive .a4-archive-header::before {
+  color: var(--a4-accent);
+  opacity: .9;
+}
+
+.a4-archive .a4-archive-content h2::before {
+  width: 3px;
+  background: linear-gradient(180deg, var(--a4-accent-bright), var(--a4-accent));
+}
+
+.a4-archive .a4-archive-content blockquote {
+  background: linear-gradient(100deg, var(--a4-accent-wash), transparent 75%);
+}
+
+.a4-archive[data-a4-type="case-file"] {
+  --a4-accent: #bd896d;
+  --a4-accent-bright: #e3b095;
+  --a4-accent-wash: rgba(189, 137, 109, .11);
+}
+
+.a4-archive[data-a4-type="character"] {
+  --a4-accent: #8fa9c6;
+  --a4-accent-bright: #b7cce2;
+  --a4-accent-wash: rgba(143, 169, 198, .11);
+}
+
+.a4-archive[data-a4-type="settings"] {
+  --a4-accent: #8eae99;
+  --a4-accent-bright: #b8d2c0;
+  --a4-accent-wash: rgba(142, 174, 153, .11);
+}
+
+.a4-archive[data-a4-type="timeline"] {
+  --a4-accent: #c0a16e;
+  --a4-accent-bright: #e1c58f;
+  --a4-accent-wash: rgba(192, 161, 110, .11);
+}
+
+.a4-archive[data-a4-type="posts"] {
+  --a4-accent: #a99ac8;
+  --a4-accent-bright: #cbbfe3;
+  --a4-accent-wash: rgba(169, 154, 200, .11);
+}
+
+.a4-archive[data-a4-type="version-update"] {
+  --a4-accent: #83adb0;
+  --a4-accent-bright: #b0d2d3;
+  --a4-accent-wash: rgba(131, 173, 176, .11);
+}
+
+/* Light surfaces use deeper text accents; the family hues remain recognizable. */
+:root[data-theme="light"] .a4-archive[data-a4-type="case-file"] {
+  --a4-accent: #92563f;
+  --a4-accent-bright: #80452f;
+  --a4-accent-wash: rgba(146, 86, 63, .09);
+}
+
+:root[data-theme="light"] .a4-archive[data-a4-type="character"] {
+  --a4-accent: #4d6988;
+  --a4-accent-bright: #3d5878;
+  --a4-accent-wash: rgba(77, 105, 136, .09);
+}
+
+:root[data-theme="light"] .a4-archive[data-a4-type="settings"] {
+  --a4-accent: #4d7059;
+  --a4-accent-bright: #3e624b;
+  --a4-accent-wash: rgba(77, 112, 89, .09);
+}
+
+:root[data-theme="light"] .a4-archive[data-a4-type="timeline"] {
+  --a4-accent: #80612f;
+  --a4-accent-bright: #725323;
+  --a4-accent-wash: rgba(128, 97, 47, .09);
+}
+
+:root[data-theme="light"] .a4-archive[data-a4-type="posts"] {
+  --a4-accent: #6c5a8d;
+  --a4-accent-bright: #5a487b;
+  --a4-accent-wash: rgba(108, 90, 141, .09);
+}
+
+:root[data-theme="light"] .a4-archive[data-a4-type="version-update"] {
+  --a4-accent: #3f7074;
+  --a4-accent-bright: #315e62;
+  --a4-accent-wash: rgba(63, 112, 116, .09);
+}
+
+@media (max-width: 760px) {
+  .a4-archive .a4-archive-header {
+    border-top-width: 2px;
+  }
+}
