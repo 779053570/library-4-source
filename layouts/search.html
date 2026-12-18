@@ -1,6 +1,4 @@
 {{ define "main" }}
-<link rel="stylesheet" href="{{ "pagefind/pagefind-component-ui.css" | relURL }}">
-<script type="module" src="{{ "pagefind/pagefind-component-ui.js" | relURL }}"></script>
 <main class="main a4-search-page">
   <header class="a4-page-heading">
     <p class="a4-eyebrow">LIBRARY A4 / SEARCH ENGINE</p>
@@ -16,8 +14,7 @@
   <pagefind-config lang="zh-cn" bundle-path="{{ "pagefind/" | relURL }}" preload></pagefind-config>
 
   <section class="a4-search-panel" aria-label="档案全文检索">
-    <label class="a4-sr-only" for="a4-search-description">检索说明</label>
-    <p id="a4-search-description" class="a4-search-hint">支持中文分词检索。输入档案编号、人物名称、关键词或正文片段。</p>
+    <p class="a4-search-hint">支持中文分词检索。输入档案编号、人物名称、关键词或正文片段。</p>
     <pagefind-input placeholder="输入关键词、档案编号或名称……" debounce="250"></pagefind-input>
   </section>
 
