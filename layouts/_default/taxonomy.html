@@ -1,0 +1,37 @@
+{{- define "main" }}
+<main class="main a4-taxonomy-page">
+  <header class="a4-page-heading">
+    <p class="a4-eyebrow">LIBRARY A4 / TAXONOMY</p>
+    <h1>{{ .Title }}</h1>
+    <p class="a4-page-description">
+      {{- if eq .Data.Plural "categories" -}}
+        按资料类别浏览档案，进入分类后可继续查看相关记录与标签。
+      {{- else if eq .Data.Plural "tags" -}}
+        通过主题标签追踪不同栏目之间的关联记录。
+      {{- else -}}
+        浏览资料库中的分类与主题索引。
+      {{- end -}}
+    </p>
+    <div class="a4-page-rule"><span>INDEX TERMS</span><span>{{ len .Data.Terms }} TERMS</span></div>
+    <nav class="a4-index-shortcuts" aria-label="资料索引">
+      {{- if eq .Data.Plural "categories" }}
+      <a href="{{ "tags/" | relURL }}">标签索引 ↗</a>
+      {{- else }}
+      <a href="{{ "categories/" | relURL }}">分类索引 ↗</a>
+      {{- end }}
+      <a href="{{ "search/" | relURL }}">全文检索 ↗</a>
+      <a href="{{ "/" | relURL }}">返回首页 ↗</a>
+    </nav>
+  </header>
+  <div class="a4-taxonomy-grid">
+    {{- range .Data.Terms.Alphabetical }}
+    <a class="a4-taxonomy-card" href="{{ .Page.RelPermalink }}">
+      <span class="a4-taxonomy-name">{{ .Page.Title }}</span>
+      <span class="a4-taxonomy-count">{{ .Count }} 条记录</span>
+      <span class="a4-taxonomy-arrow" aria-hidden="true">↗</span>
+    </a>
+    {{- end }}
+  </div>
+  <p class="a4-index-footnote">分类与标签只描述档案之间的索引关系，不改变档案原始内容。</p>
+</main>
+{{- end }}
