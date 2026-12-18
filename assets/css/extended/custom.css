@@ -1275,6 +1275,8 @@ html {
   background: var(--la4-accent, #c59b9b);
 }
 #intro-terminal {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   width: 100%;
   max-width: none;
@@ -1297,8 +1299,8 @@ html {
   align-items: baseline;
   gap: .25rem;
   width: min(100%, 42rem);
-  margin-top: .75rem;
-  padding: .55rem 0 .45rem;
+  margin-top: auto;
+  padding: 1rem 0 .45rem;
   border: 0;
   border-bottom: 1px solid var(--la4-accent, #c59b9b);
   background: transparent;
