@@ -22,9 +22,21 @@ test('taxonomy terms resolve to real term pages', async ({ page }) => {
 test('search restores a shareable query parameter', async ({ page }) => {
   await page.goto('/search/?q=%E7%A4%BC%E7%89%A9');
   await expect(page.locator('pagefind-input')).toBeVisible();
-  await expect.poll(async () => page.locator('pagefind-input').evaluate((element) => {
-    return element.shadowRoot?.querySelector('input')?.value || '';
-  })).toBe('礼物');
+
+  const searchState = async () => page.evaluate(() => {
+    const manager = window.PagefindComponents?.getInstanceManager();
+    const instance = manager?.getInstance('default');
+    const component = document.querySelector('pagefind-input');
+    const input = component?.querySelector('input')
+      || component?.shadowRoot?.querySelector('input');
+    return {
+      term: instance?.searchTerm || '',
+      inputValue: input?.value || ''
+    };
+  });
+
+  await expect.poll(searchState).toMatchObject({ term: '礼物' });
+  await expect.poll(searchState).toMatchObject({ inputValue: '礼物' });
   await expect.poll(async () => new URL(page.url()).searchParams.get('q')).toBe('礼物');
 });
 
