@@ -1,0 +1,377 @@
+/* LIBRARY A4 / visual detail pass
+   Refines reading surfaces, metadata rhythm, search controls and narrow-screen
+   behavior on top of the visual art-direction layer. Presentation only. */
+
+:root {
+  --a4-reading-measure: 72ch;
+  --a4-control-height: 2.9rem;
+  --a4-focus-ring: 0 0 0 3px var(--a4-accent-wash);
+}
+
+/* Keep the archive readable when source records contain long identifiers. */
+.a4-archive-page,
+.a4-archive-header,
+.a4-archive-content,
+.a4-record-main,
+.a4-search-result,
+.a4-search-result-summary {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.a4-archive-header .post-title,
+.a4-page-heading h1,
+.a4-record-title,
+.a4-search-result-title {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.a4-archive-header .post-title {
+  max-width: 19ch;
+  line-height: 1.38;
+}
+
+.a4-archive-content {
+  max-width: var(--a4-reading-measure);
+  margin-inline: auto;
+  font-kerning: normal;
+}
+
+.a4-archive-content > :first-child { margin-top: 0; }
+.a4-archive-content > p { margin: 1.15rem 0; }
+.a4-archive-content p + p { margin-top: 1.15rem; }
+
+.a4-archive-content h2,
+.a4-archive-content h3,
+.a4-archive-content h4 {
+  scroll-margin-top: 6rem;
+  text-wrap: pretty;
+}
+
+.a4-archive-content h2 {
+  position: relative;
+  margin-top: 3.6rem;
+  padding-left: .9rem;
+  border-bottom: 0;
+}
+
+.a4-archive-content h2::before {
+  content: "";
+  position: absolute;
+  top: .18em;
+  bottom: .92em;
+  left: 0;
+  width: 2px;
+  background: var(--a4-accent);
+  opacity: .85;
+}
+
+.a4-archive-content h3 {
+  margin-top: 2.6rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--a4-line);
+}
+
+.a4-archive-content a {
+  color: var(--a4-accent-bright);
+  text-decoration-color: color-mix(in srgb, var(--a4-accent) 55%, transparent);
+  text-underline-offset: .2em;
+  transition: color .18s ease, text-decoration-color .18s ease;
+}
+
+.a4-archive-content a:hover {
+  color: var(--a4-ink);
+  text-decoration-color: var(--a4-accent-bright);
+}
+
+.a4-archive-content ul,
+.a4-archive-content ol {
+  padding-left: 1.55rem;
+  margin: 1.2rem 0;
+}
+
+.a4-archive-content li {
+  padding-left: .2rem;
+  margin: .42rem 0;
+}
+
+.a4-archive-content li::marker { color: var(--a4-accent); }
+
+.a4-archive-content blockquote {
+  position: relative;
+  border: 1px solid var(--a4-line);
+  border-left: 2px solid var(--a4-accent);
+  border-radius: 0 3px 3px 0;
+}
+
+.a4-archive-content blockquote > :last-child { margin-bottom: 0; }
+
+.a4-archive-content :not(pre) > code {
+  padding: .12em .38em;
+  border: 1px solid var(--a4-line);
+  border-radius: 2px;
+  background: var(--a4-panel-raised);
+  color: var(--a4-accent-bright);
+  font-family: var(--a4-mono);
+  font-size: .84em;
+  overflow-wrap: anywhere;
+}
+
+.a4-archive-content pre,
+.a4-archive-content .highlight {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--a4-line-strong);
+  border-radius: 3px;
+  background: var(--a4-panel) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+
+.a4-archive-content pre {
+  padding: 1.15rem 1.25rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.a4-archive-content pre code {
+  color: var(--a4-ink);
+  font-family: var(--a4-mono);
+  font-size: .82rem;
+}
+
+.a4-archive-content figure {
+  margin: 2rem 0;
+}
+
+.a4-archive-content figure img,
+.a4-archive-content > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--a4-line-strong);
+  background: var(--a4-panel);
+}
+
+.a4-archive-content figcaption {
+  margin-top: .65rem;
+  color: var(--a4-muted);
+  font-size: .72rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.a4-archive-content table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  border: 1px solid var(--a4-line-strong);
+  background: var(--a4-panel);
+  font-size: .84rem;
+}
+
+.a4-archive-content th,
+.a4-archive-content td {
+  padding: .72rem .85rem;
+  border: 1px solid var(--a4-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.a4-archive-content th {
+  background: var(--a4-panel-raised);
+  color: var(--a4-ink);
+  font-family: var(--a4-mono);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+.a4-archive-content tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--a4-panel-raised) 48%, transparent);
+}
+
+.a4-archive-content details {
+  margin: 1.4rem 0;
+  border: 1px solid var(--a4-line-strong);
+  background: var(--a4-panel);
+}
+
+.a4-archive-content summary {
+  padding: .8rem 1rem;
+  color: var(--a4-ink);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.a4-archive-content details[open] summary {
+  border-bottom: 1px solid var(--a4-line);
+  color: var(--a4-accent-bright);
+}
+
+.a4-archive-content details > :not(summary) {
+  margin-inline: 1rem;
+}
+
+.a4-archive-content hr {
+  width: 100%;
+  margin: 2.8rem 0;
+  border: 0;
+  border-top: 1px solid var(--a4-line-strong);
+}
+
+/* Metadata should read as a compact data sheet, not a row of loose labels. */
+.a4-archive-meta {
+  align-items: start;
+  border-top: 1px solid var(--a4-line);
+  border-bottom: 1px solid var(--a4-line);
+}
+
+.a4-archive-meta > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
+.a4-archive-meta small,
+.a4-archive-taxonomy small {
+  display: block;
+  margin-bottom: .28rem;
+  color: var(--a4-dim);
+  text-transform: uppercase;
+}
+
+.a4-archive-taxonomy a,
+.a4-record-taxonomy a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.7rem;
+  margin: .18rem .28rem .18rem 0;
+  padding: .12rem .48rem;
+  border: 1px solid var(--a4-line);
+  color: var(--a4-muted);
+  font-size: .68rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+
+.a4-archive-taxonomy a:hover,
+.a4-record-taxonomy a:hover {
+  border-color: var(--a4-accent);
+  background: var(--a4-accent-wash);
+  color: var(--a4-accent-bright);
+}
+
+.a4-record-taxonomy { margin-top: .45rem; }
+.a4-record-taxonomy a { min-height: 1.5rem; font-size: .62rem; }
+
+.a4-record-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.a4-record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .35rem .8rem;
+  color: var(--a4-dim);
+  text-align: right;
+}
+
+.a4-record-level {
+  color: var(--a4-accent);
+  font-family: var(--a4-mono);
+  letter-spacing: .06em;
+}
+
+.a4-page-rule {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  padding: .8rem 0;
+  border-top: 1px solid var(--a4-line-strong);
+  border-bottom: 1px solid var(--a4-line);
+  color: var(--a4-muted);
+  font-family: var(--a4-mono);
+}
+
+/* Search controls: clearer hit areas and consistent form geometry. */
+.a4-search-filters input,
+.a4-search-filters select,
+.a4-search-panel input,
+.a4-search-form input,
+.a4-search-form button {
+  min-height: var(--a4-control-height);
+  color: var(--a4-ink);
+}
+
+.a4-search-filters input,
+.a4-search-filters select,
+.a4-search-panel input {
+  max-width: 100%;
+  border: 1px solid var(--a4-line-strong);
+  border-radius: 2px;
+  background: var(--a4-panel-raised);
+}
+
+.a4-search-filters input:focus,
+.a4-search-filters select:focus,
+.a4-search-panel input:focus,
+.a4-search-form input:focus {
+  border-color: var(--a4-accent);
+  outline: none;
+  box-shadow: var(--a4-focus-ring);
+}
+
+.a4-search-result {
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--a4-line);
+}
+
+.a4-search-result-title a {
+  color: var(--a4-ink);
+  text-decoration-color: var(--a4-line-strong);
+  text-underline-offset: .2em;
+}
+
+.a4-search-result-title a:hover { color: var(--a4-accent-bright); }
+
+.a4-search-result-summary { max-width: 76ch; }
+
+.a4-index-footnote {
+  margin-top: 1.6rem;
+  padding: .8rem 1rem;
+  border-left: 2px solid var(--a4-line-strong);
+  background: var(--a4-panel);
+  color: var(--a4-muted);
+  font-size: .72rem;
+  line-height: 1.8;
+}
+
+:where(.a4-collection-card, .a4-taxonomy-card, .a4-primary-link):focus-visible {
+  box-shadow: var(--a4-focus-ring);
+}
+
+@media (max-width: 760px) {
+  .a4-archive-content { max-width: 100%; }
+  .a4-archive-content h2 { margin-top: 2.8rem; }
+  .a4-record-row { grid-template-columns: minmax(0, 1fr); }
+  .a4-record-meta {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 540px) {
+  .a4-archive-content { font-size: .92rem; }
+  .a4-archive-content pre { padding: .9rem; }
+  .a4-archive-content table { font-size: .76rem; }
+  .a4-archive-content th,
+  .a4-archive-content td { padding: .58rem .65rem; }
+  .a4-archive-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .a4-page-rule { font-size: .56rem; }
+  .a4-index-footnote { padding: .7rem .8rem; }
+}
