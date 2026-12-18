@@ -10,7 +10,9 @@
 
   function getUserRole() {
     try {
-      const role = sessionStorage.getItem('user-role') || 'reader';
+      const role = window.A4Session
+        ? (window.A4Session.getItem('user-role') || 'reader')
+        : (sessionStorage.getItem('user-role') || 'reader');
       return Object.prototype.hasOwnProperty.call(ROLE_LEVEL, role) ? role : 'reader';
     } catch (_) {
       return 'reader';
