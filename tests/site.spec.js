@@ -105,7 +105,7 @@ test('restricted-only indexes explain why no records are visible to reader role'
 
   for (const route of ['/Case-File/', '/categories/事相/']) {
     await page.goto(route);
-    await expect(page.locator('[data-a4-empty-state]')).toBeVisible();
+    await expect(page.locator('[data-a4-empty-state]'), `${route} should explain why no records are visible`).toBeVisible();
   }
 });
 

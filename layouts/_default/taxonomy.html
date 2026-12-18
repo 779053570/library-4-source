@@ -70,6 +70,12 @@
       {{- end -}}
     {{- end -}}
   </div>
+    <div class="a4-index-empty" data-a4-empty-state role="status">
+      <span class="a4-index-empty-code">ACCESS FILTER / NO VISIBLE RECORDS</span>
+      <strong>当前身份暂无可阅览的记录</strong>
+      <p>该索引下的记录可能需要更高访问等级。公开档案仍可通过全文检索查找。</p>
+      <a href="{{ "search/" | relURL }}">检索公开档案 ↗</a>
+    </div>
   <p class="a4-index-footnote">受限记录会根据当前会话身份显示或隐藏。此功能仅用于前端叙事与界面体验。</p>
 </div>
 {{- end }}
