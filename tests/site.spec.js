@@ -94,3 +94,27 @@ test('core archive interfaces have no detected WCAG A/AA violations', async ({ p
     expect(results.violations, `${route} accessibility violations:\n${summary}`).toEqual([]);
   }
 });
+
+test('homepage intro remains usable when session storage is blocked', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'sessionStorage', {
+      configurable: false,
+      get() { throw new DOMException('Storage is unavailable', 'SecurityError'); }
+    });
+  });
+
+  await page.goto('/');
+  const input = page.locator('#intro-input');
+  await expect(input).toBeVisible({ timeout: 10000 });
+
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    await input.fill('invalid test input');
+    await input.press('Enter');
+    if (attempt < 2) await expect(page.locator('#intro-input')).toBeVisible();
+  }
+
+  await expect(page.locator('#intro-overlay')).toHaveClass(/fade-out/, { timeout: 10000 });
+  expect(pageErrors).toEqual([]);
+});
