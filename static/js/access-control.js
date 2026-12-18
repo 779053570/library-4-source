@@ -57,7 +57,7 @@
     return notice;
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function applyAccessState() {
     const role = getUserRole();
     const userLevel = ROLE_LEVEL[role] || 0;
     window.__USER_LEVEL__ = userLevel;
@@ -70,20 +70,24 @@
     });
 
     const article = document.querySelector('[data-a4-required-level]');
-    if (article) {
-      const required = getRequiredLevel(article.getAttribute('data-a4-required-level'));
-      const content = article.querySelector('[data-a4-protected-content]');
-      const notice = article.querySelector('[data-a4-access-notice]');
-      const locked = userLevel < required;
-      if (content) {
-        content.hidden = locked;
-        content.setAttribute('aria-hidden', locked ? 'true' : 'false');
-      }
-      if (notice) {
-        notice.hidden = !locked;
-      } else if (locked && content) {
-        content.before(createLockedNotice(required));
-      }
+    if (!article) return;
+    const required = getRequiredLevel(article.getAttribute('data-a4-required-level'));
+    const content = article.querySelector('[data-a4-protected-content]');
+    const notice = article.querySelector('[data-a4-access-notice]');
+    const locked = userLevel < required;
+    if (content) {
+      content.hidden = locked;
+      content.setAttribute('aria-hidden', locked ? 'true' : 'false');
     }
-  });
+    if (notice) {
+      notice.hidden = !locked;
+    } else if (locked && content) {
+      content.before(createLockedNotice(required));
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', applyAccessState);
+  // The intro flow assigns the session role after DOMContentLoaded. Refresh the
+  // interface when that same-tab identity transition completes.
+  window.addEventListener('a4:identity-updated', applyAccessState);
 })();
