@@ -9,10 +9,10 @@
 {{- if eq .Section "posts" }}{{ $typeLabel = "NARRATIVE / STORY" }}{{ end -}}
 {{- if eq .Section "Version Update" }}{{ $typeLabel = "BULLETIN / VERSION" }}{{ end -}}
 <main class="main a4-archive-page">
-  <article class="post-single a4-archive" data-a4-type="{{ $recordType }}" data-a4-required-level="{{ $requiredLevel }}">
+  <article class="post-single a4-archive" data-a4-type="{{ $recordType }}" data-a4-required-level="{{ $requiredLevel }}" {{ if and (le $requiredLevel 0) (not .Params.searchHidden) }}data-pagefind-body{{ end }}>
     <header class="post-header a4-archive-header">
       <div class="a4-archive-kicker">
-        <span>LIBRARY A4 / {{ $typeLabel }}</span>
+        <span data-pagefind-filter="section">LIBRARY A4 / {{ $typeLabel }}</span>
         <span class="a4-archive-level">LEVEL {{ $requiredLevel }}</span>
       </div>
       {{ partial "breadcrumbs.html" . }}
@@ -21,16 +21,16 @@
       <div class="post-description">{{ .Description }}</div>
       {{- end }}
       <div class="a4-archive-meta">
-        <span><small>收录日期</small><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></span>
+        <span><small>收录日期</small><time datetime="{{ .Date.Format "2006-01-02" }}" data-pagefind-meta="date">{{ .Date.Format "2006.01.02" }}</time></span>
         <span><small>预计阅读</small>{{ .ReadingTime }} 分钟</span>
         <span><small>访问等级</small><strong class="a4-level-label">LEVEL {{ $requiredLevel }}</strong></span>
         <span class="a4-session-status"><small>当前身份</small><strong data-a4-role-label>访客 / READER</strong></span>
       </div>
-      {{- with .Params.categories }}
-      <div class="a4-archive-taxonomy"><small>分类</small>{{ range . }}<a href="{{ printf "categories/%s/" (. | urlize) | relURL }}">{{ . }}</a>{{ end }}</div>
+      {{- with .GetTerms "categories" }}
+      <div class="a4-archive-taxonomy"><small>分类</small>{{ range . }}<a href="{{ .RelPermalink }}" data-pagefind-filter="category">{{ .LinkTitle }}</a>{{ end }}</div>
       {{- end }}
-      {{- with .Params.tags }}
-      <div class="a4-archive-taxonomy"><small>标签</small>{{ range . }}<a href="{{ printf "tags/%s/" (. | urlize) | relURL }}">{{ . }}</a>{{ end }}</div>
+      {{- with .GetTerms "tags" }}
+      <div class="a4-archive-taxonomy"><small>标签</small>{{ range . }}<a href="{{ .RelPermalink }}" data-pagefind-filter="tag">{{ .LinkTitle }}</a>{{ end }}</div>
       {{- end }}
     </header>
     {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
@@ -56,10 +56,10 @@
       {{ .Content }}
     </div>
     <footer class="post-footer a4-archive-footer">
-      {{- if .Params.tags }}
+      {{- with .GetTerms "tags" }}
       <ul class="post-tags">
-        {{- range .Params.tags }}
-        <li><a href="{{ printf "tags/%s/" (. | urlize) | relURL }}">{{ . }}</a></li>
+        {{- range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
         {{- end }}
       </ul>
       {{- end }}
