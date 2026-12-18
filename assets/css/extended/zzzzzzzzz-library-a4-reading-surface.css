@@ -375,3 +375,18 @@
   .a4-page-rule { font-size: .56rem; }
   .a4-index-footnote { padding: .7rem .8rem; }
 }
+
+/* Light-theme contrast repair: keep secondary labels quiet, not unreadable. */
+:root[data-theme="light"] {
+  --a4-dim: #62635b;
+}
+
+.footer,
+.footer a,
+.a4-home-footer {
+  color: var(--a4-muted);
+}
+
+.footer a:hover {
+  color: var(--a4-accent-bright);
+}
