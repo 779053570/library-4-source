@@ -2,7 +2,7 @@
 :root {
   --a4-ink: #e8e4dc;
   --a4-muted: #a6a198;
-  --a4-dim: #77736d;
+  --a4-dim: #918c83;
   --a4-line: rgba(225, 219, 207, .17);
   --a4-line-strong: rgba(225, 219, 207, .34);
   --a4-panel: #151615;
@@ -14,7 +14,7 @@
 :root[data-theme="light"] {
   --a4-ink: #242421;
   --a4-muted: #5f5d56;
-  --a4-dim: #858178;
+  --a4-dim: #68645d;
   --a4-line: rgba(40, 38, 31, .14);
   --a4-line-strong: rgba(40, 38, 31, .28);
   --a4-panel: #eeece5;
