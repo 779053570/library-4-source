@@ -12,7 +12,8 @@
   <article class="post-single a4-archive" data-a4-type="{{ $recordType }}" data-a4-required-level="{{ $requiredLevel }}" {{ if and (le $requiredLevel 0) (not .Params.searchHidden) }}data-pagefind-body{{ end }}>
     <header class="post-header a4-archive-header">
       <div class="a4-archive-kicker">
-        <span data-pagefind-filter="section">LIBRARY A4 / {{ $typeLabel }}</span>
+        <span>LIBRARY A4 / {{ $typeLabel }}</span>
+        <span class="a4-archive-kicker-section" data-pagefind-filter="section">{{ .Section }}</span>
         <span class="a4-archive-level">LEVEL {{ $requiredLevel }}</span>
       </div>
       {{ partial "breadcrumbs.html" . }}
