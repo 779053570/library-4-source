@@ -1399,13 +1399,13 @@ html {
   }
   .intro-brand-copy small {
     max-width: 14rem;
-    font-size: .48rem;
+    font-size: .5rem;
     line-height: 1.5;
     letter-spacing: .015em;
   }
   #intro-instance {
     max-width: 36%;
-    font-size: .49rem;
+    font-size: .51rem;
     line-height: 1.5;
   }
   #intro-status-panel {
@@ -1415,13 +1415,13 @@ html {
     padding: .75rem 0;
   }
   #intro-status-line {
-    font-size: .61rem;
+    font-size: .64rem;
   }
   #intro-terminal {
     min-height: 12rem;
     margin: 1rem 0;
     padding-left: .85rem;
-    font-size: .66rem;
+    font-size: .7rem;
     line-height: 1.8;
   }
   #intro-footer {
