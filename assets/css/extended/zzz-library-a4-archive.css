@@ -1,7 +1,8 @@
 /* LIBRARY A4 / archive detail presentation */
 .a4-archive-page { max-width: 900px; }
 .a4-archive-header { margin: 2.4rem 0 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--a4-line-strong); }
-.a4-archive-kicker { display:flex; justify-content:space-between; gap:1rem; margin-bottom:1rem; color:var(--a4-dim); font: .64rem monospace; letter-spacing:.16em; }
+.a4-archive-kicker { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.6rem 1rem; margin-bottom:1rem; color:var(--a4-dim); font: .64rem monospace; letter-spacing:.16em; }
+.a4-archive-kicker-section { padding:.22rem .45rem; border:1px solid var(--a4-line); color:var(--a4-muted); font: .62rem monospace; letter-spacing:.08em; }
 .a4-archive-header .breadcrumbs { margin: 0 0 1.2rem; color:var(--a4-dim); font-size:.72rem; }
 .a4-archive-header .post-title { max-width: 780px; font-size:clamp(2rem,5vw,3.25rem); line-height:1.25; letter-spacing:.035em; font-weight:550; }
 .a4-archive-header .post-description { max-width:720px; margin-top:.8rem; color:var(--a4-muted); line-height:1.8; }
