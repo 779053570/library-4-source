@@ -1038,3 +1038,90 @@ html {
     transition: none;
   }
 }
+
+
+/* Desktop-only pointer interaction: restrained, instrument-like feedback. */
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .main .post-entry {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(
+        460px circle at var(--record-pointer-x, 50%) var(--record-pointer-y, 50%),
+        color-mix(in srgb, var(--la4-accent) 9%, transparent),
+        transparent 72%
+      );
+    transition:
+      background-color 180ms ease,
+      background 180ms ease,
+      border-color 180ms ease,
+      padding 180ms cubic-bezier(.2,.7,.2,1);
+  }
+  .main .post-entry::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 0;
+    width: 2px;
+    background: var(--la4-accent);
+    opacity: 0;
+    transform: scaleY(.35);
+    transform-origin: center;
+    transition: opacity 180ms ease, transform 240ms cubic-bezier(.2,.7,.2,1);
+  }
+  .main .post-entry::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: var(--record-pointer-x, 50%);
+    width: 1px;
+    background: color-mix(in srgb, var(--la4-accent) 24%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+  .main .post-entry:hover,
+  .main .post-entry:focus-within {
+    border-bottom-color: var(--la4-strong-border);
+  }
+  .main .post-entry:hover::before,
+  .main .post-entry:focus-within::before {
+    opacity: .9;
+    transform: scaleY(1);
+  }
+  .main .post-entry:hover::after {
+    opacity: .45;
+  }
+  .main .post-entry .entry-header h2 {
+    transition: transform 220ms cubic-bezier(.2,.7,.2,1), letter-spacing 220ms ease;
+  }
+  .main .post-entry:hover .entry-header h2 {
+    transform: translateX(3px);
+    letter-spacing: .025em;
+  }
+  .main .post-entry .entry-content,
+  .main .post-entry .entry-footer {
+    transition: color 180ms ease, opacity 180ms ease;
+  }
+  .main .post-entry:hover .entry-content {
+    color: var(--la4-fg);
+  }
+  .main .post-entry:hover .entry-footer {
+    color: var(--la4-accent-soft);
+  }
+  .main .post-entry .entry-footer a {
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 180ms ease;
+  }
+  .main .post-entry:hover .entry-footer a {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+  }
+  .main .post-entry:active {
+    background-color: var(--la4-surface);
+  }
+}
