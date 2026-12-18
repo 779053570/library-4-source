@@ -73,9 +73,11 @@ jobs:
           (async () => {
             const browser = await chromium.launch({ headless: true });
             const cases = [
-              { name: 'intro-desktop', viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' },
-              { name: 'intro-mobile', viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' },
-              { name: 'intro-reduced-motion', viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }
+              { name: 'intro-desktop-dark', viewport: { width: 1440, height: 900 }, theme: 'dark', reducedMotion: 'no-preference' },
+              { name: 'intro-desktop-light', viewport: { width: 1440, height: 900 }, theme: 'light', reducedMotion: 'no-preference' },
+              { name: 'intro-mobile-dark', viewport: { width: 390, height: 844 }, theme: 'dark', reducedMotion: 'no-preference' },
+              { name: 'intro-mobile-light', viewport: { width: 390, height: 844 }, theme: 'light', reducedMotion: 'no-preference' },
+              { name: 'intro-reduced-motion', viewport: { width: 1440, height: 900 }, theme: 'dark', reducedMotion: 'reduce' }
             ];
 
             for (const item of cases) {
@@ -87,6 +89,7 @@ jobs:
               const errors = [];
               page.on('pageerror', error => errors.push(error.message));
               await page.goto('http://127.0.0.1:1313/', { waitUntil: 'domcontentloaded' });
+              await page.evaluate(theme => document.documentElement.setAttribute('data-theme', theme), item.theme);
               const input = page.locator('#intro-input');
               await input.waitFor({ state: 'visible', timeout: 15000 });
               const label = await input.getAttribute('aria-label');
@@ -98,7 +101,7 @@ jobs:
               if (dimensions.document > dimensions.viewport) {
                 throw new Error(item.name + ' horizontal overflow: ' + JSON.stringify(dimensions));
               }
-              await page.screenshot({ path: 'artifacts/' + item.name + '.png', fullPage: true });
+              await page.screenshot({ path: 'artifacts/' + item.name + '.png' });
               if (errors.length) throw new Error(item.name + ' page errors: ' + errors.join('; '));
               await context.close();
             }
