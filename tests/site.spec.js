@@ -109,12 +109,10 @@ test('homepage intro remains usable when session storage is blocked', async ({ p
   const input = page.locator('#intro-input');
   await expect(input).toBeVisible({ timeout: 10000 });
 
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    await input.fill('invalid test input');
-    await input.press('Enter');
-    if (attempt < 2) await expect(page.locator('#intro-input')).toBeVisible();
-  }
+  await input.fill('不知道');
+  await input.press('Enter');
 
   await expect(page.locator('#intro-overlay')).toHaveClass(/fade-out/, { timeout: 10000 });
+  await expect(page.locator('.a4-access-chip')).toContainText('OBSERVER');
   expect(pageErrors).toEqual([]);
 });
