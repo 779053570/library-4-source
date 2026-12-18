@@ -164,17 +164,8 @@ document.addEventListener('DOMContentLoaded', function() {
   const statusText = document.createElement('span');
   statusText.id = 'intro-status-text';
   statusText.textContent = 'SYSTEM INITIALIZATION';
-  const statusPercent = document.createElement('span');
-  statusPercent.id = 'intro-status-percent';
-  statusPercent.textContent = '00%';
-  statusLine.append(statusLed, statusText, statusPercent);
-
-  const progressTrack = document.createElement('div');
-  progressTrack.id = 'intro-progress-track';
-  const progressBar = document.createElement('div');
-  progressBar.id = 'intro-progress-bar';
-  progressTrack.appendChild(progressBar);
-  statusPanel.append(statusLine, progressTrack);
+  statusLine.append(statusLed, statusText);
+  statusPanel.append(statusLine);
 
   const terminal = document.createElement('div');
   terminal.id = 'intro-terminal';
@@ -201,13 +192,9 @@ document.addEventListener('DOMContentLoaded', function() {
     overlay.classList.add('intro-fast-output');
   });
 
-  const setIntroStatus = (label, percent) => {
+  // Status text reflects the actual authentication state; no simulated progress meter.
+  const setIntroStatus = (label) => {
     statusText.textContent = label;
-    if (typeof percent === 'number') {
-      const value = Math.max(0, Math.min(100, percent));
-      progressBar.style.width = value + '%';
-      statusPercent.textContent = String(value).padStart(2, '0') + '%';
-    }
   };
 
   const welcomeSequence = [
@@ -417,6 +404,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const input = document.createElement('input');
     input.id = 'intro-input';
     input.setAttribute('type', 'text');
+    input.setAttribute('aria-label', '输入身份密钥');
     input.setAttribute('autofocus', 'true');
     const cursor = document.createElement('span');
     cursor.id = 'intro-cursor';
