@@ -1,0 +1,47 @@
+name: VFTS 3521-G Preview Build
+
+on:
+  push:
+    branches:
+      - "vfts3521-g/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: library-a4-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Hugo
+        run: |
+          HUGO_VERSION=0.161.1
+          wget -O "${{ runner.temp }}/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+
+      - name: Install Dart Sass
+        run: sudo snap install dart-sass
+
+      - name: Build preview site
+        env:
+          HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
+          HUGO_ENVIRONMENT: development
+        run: |
+          hugo --minify --buildFuture --baseURL "https://preview.invalid/"
+
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: library-a4-preview
+          path: ./public
+          if-no-files-found: error
+          retention-days: 14
