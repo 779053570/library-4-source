@@ -1,15 +1,14 @@
-{{- /* 公开搜索索引：只收录 access_level = 0 的页面。
-     受限内容不会进入全文索引；纯前端静态页面仍不具备真正的保密能力。 */ -}}
+{{- /* Legacy public index: access_level 0 only. Pagefind is the primary search engine. */ -}}
 {{- $.Scratch.Add "index" slice -}}
 {{- range site.RegularPages -}}
   {{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) (le (int (.Params.access_level | default 0)) 0) -}}
     {{- $categoryLinks := slice -}}
-    {{- range .Params.categories -}}
-      {{- $categoryLinks = $categoryLinks | append (dict "name" . "url" (printf "categories/%s/" (. | urlize) | relURL)) -}}
+    {{- range .GetTerms "categories" -}}
+      {{- $categoryLinks = $categoryLinks | append (dict "name" .LinkTitle "url" .RelPermalink) -}}
     {{- end -}}
     {{- $tagLinks := slice -}}
-    {{- range .Params.tags -}}
-      {{- $tagLinks = $tagLinks | append (dict "name" . "url" (printf "tags/%s/" (. | urlize) | relURL)) -}}
+    {{- range .GetTerms "tags" -}}
+      {{- $tagLinks = $tagLinks | append (dict "name" .LinkTitle "url" .RelPermalink) -}}
     {{- end -}}
     {{- $.Scratch.Add "index" (dict "title" .Title "content" .Plain "permalink" .RelPermalink "summary" .Summary "section" .Section "date" (.Date.Format "2006-01-02") "tags" .Params.tags "categories" .Params.categories "tagLinks" $tagLinks "categoryLinks" $categoryLinks) -}}
   {{- end -}}
