@@ -69,6 +69,14 @@
       entry.setAttribute('aria-hidden', entry.hidden ? 'true' : 'false');
     });
 
+    document.querySelectorAll('.a4-record-list').forEach(function (list) {
+      const emptyState = list.querySelector('[data-a4-empty-state]');
+      if (!emptyState) return;
+      const hasVisibleRecords = Array.from(list.querySelectorAll('[data-access-level]'))
+        .some(function (entry) { return !entry.hidden; });
+      emptyState.hidden = hasVisibleRecords;
+    });
+
     const article = document.querySelector('[data-a4-required-level]');
     if (!article) return;
     const required = getRequiredLevel(article.getAttribute('data-a4-required-level'));

@@ -95,6 +95,33 @@ test('core archive interfaces have no detected WCAG A/AA violations', async ({ p
   }
 });
 
+test('restricted-only indexes explain why no records are visible to reader role', async ({ page }) => {
+  await page.addInitScript(() => {
+    try {
+      sessionStorage.setItem('intro-done', 'true');
+      sessionStorage.removeItem('user-role');
+    } catch (_) {}
+  });
+
+  for (const route of ['/Case-File/', '/categories/事相/']) {
+    await page.goto(route);
+    await expect(page.locator('[data-a4-empty-state]')).toBeVisible();
+  }
+});
+
+test('the empty state disappears when the session role can view the records', async ({ page }) => {
+  await page.addInitScript(() => {
+    try {
+      sessionStorage.setItem('intro-done', 'true');
+      sessionStorage.setItem('user-role', 'observer');
+    } catch (_) {}
+  });
+
+  await page.goto('/Case-File/');
+  await expect(page.locator('[data-a4-empty-state]')).toBeHidden();
+  await expect(page.locator('.a4-record-row')).toBeVisible();
+});
+
 test('custom page templates retain one top-level main landmark', async ({ page }) => {
   const routes = [
     '/',

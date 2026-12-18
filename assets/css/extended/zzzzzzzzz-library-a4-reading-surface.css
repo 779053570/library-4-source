@@ -460,3 +460,50 @@
   .a4-taxonomy-page::before,
   .a4-list-page::before { margin-bottom: -1rem; }
 }
+
+
+/* An explicit empty state prevents access-filtered indexes from looking broken. */
+.a4-index-empty {
+  margin: 1.2rem 0;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--a4-line-strong);
+  border-left: 3px solid var(--a4-accent);
+  background: linear-gradient(135deg, var(--a4-panel-raised), var(--a4-panel) 78%);
+}
+
+.a4-index-empty[hidden] { display: none !important; }
+
+.a4-index-empty-code {
+  display: block;
+  margin-bottom: .7rem;
+  color: var(--a4-dim);
+  font: .58rem/1.5 var(--a4-mono);
+  letter-spacing: .16em;
+}
+
+.a4-index-empty strong {
+  display: block;
+  color: var(--a4-ink);
+  font-size: .98rem;
+  font-weight: 600;
+}
+
+.a4-index-empty p {
+  margin: .45rem 0 .8rem;
+  color: var(--a4-muted);
+  font-size: .78rem;
+  line-height: 1.85;
+}
+
+.a4-index-empty a {
+  display: inline-block;
+  color: var(--a4-accent-bright);
+  font-size: .72rem;
+  text-decoration: none;
+}
+
+.a4-index-empty a:hover { color: var(--a4-ink); }
+
+@media (max-width: 540px) {
+  .a4-index-empty { padding: 1.1rem 1rem; }
+}
