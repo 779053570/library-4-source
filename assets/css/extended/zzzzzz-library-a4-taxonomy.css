@@ -1,0 +1,31 @@
+/* LIBRARY A4 / taxonomy root indexes */
+.a4-taxonomy-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.7rem;
+  margin-top:1.6rem;
+}
+.a4-taxonomy-card {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:.45rem .8rem;
+  min-height:5rem;
+  padding:1rem 1.1rem;
+  border:1px solid var(--a4-line);
+  background:var(--entry);
+  color:var(--primary);
+  text-decoration:none;
+  transition:border-color .18s ease, transform .18s ease;
+}
+.a4-taxonomy-card:hover {
+  border-color:var(--a4-accent);
+  transform:translateY(-2px);
+}
+.a4-taxonomy-name { font-size:.95rem; font-weight:600; }
+.a4-taxonomy-count { color:var(--a4-muted); font-size:.68rem; }
+.a4-taxonomy-arrow { grid-column:2; grid-row:1 / span 2; color:var(--a4-accent); }
+@media (max-width:600px) {
+  .a4-taxonomy-grid { grid-template-columns:1fr; gap:.55rem; }
+  .a4-taxonomy-card { min-height:4.2rem; }
+}
