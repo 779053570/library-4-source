@@ -136,10 +136,88 @@ document.addEventListener('DOMContentLoaded', function() {
   // ================= 构建DOM =================
   const overlay = document.createElement('div');
   overlay.id = 'intro-overlay';
+  overlay.classList.add('intro-booting');
+
+  // Decorative shell only: the existing terminal and authentication flow stay intact.
+  const frame = document.createElement('div');
+  frame.id = 'intro-frame';
+
+  const masthead = document.createElement('header');
+  masthead.id = 'intro-masthead';
+
+  const brand = document.createElement('div');
+  brand.id = 'intro-brand';
+  brand.innerHTML = '<span class="intro-brand-mark">A4</span><span class="intro-brand-copy"><strong>LIBRARY A4</strong><small>ARCHIVE DATABASE SYSTEM</small></span>';
+
+  const instance = document.createElement('div');
+  instance.id = 'intro-instance';
+  instance.textContent = 'NODE / 779053570.GITHUB.IO';
+
+  masthead.append(brand, instance);
+
+  const statusPanel = document.createElement('div');
+  statusPanel.id = 'intro-status-panel';
+  const statusLine = document.createElement('div');
+  statusLine.id = 'intro-status-line';
+  const statusLed = document.createElement('span');
+  statusLed.id = 'intro-status-led';
+  const statusText = document.createElement('span');
+  statusText.id = 'intro-status-text';
+  statusText.textContent = 'INITIALIZING SYSTEM';
+  const statusPercent = document.createElement('span');
+  statusPercent.id = 'intro-status-percent';
+  statusPercent.textContent = '00%';
+  statusLine.append(statusLed, statusText, statusPercent);
+
+  const progressTrack = document.createElement('div');
+  progressTrack.id = 'intro-progress-track';
+  const progressBar = document.createElement('div');
+  progressBar.id = 'intro-progress-bar';
+  progressTrack.appendChild(progressBar);
+  statusPanel.append(statusLine, progressTrack);
+
   const terminal = document.createElement('div');
   terminal.id = 'intro-terminal';
-  overlay.appendChild(terminal);
+
+  const footer = document.createElement('footer');
+  footer.id = 'intro-footer';
+  const footerNote = document.createElement('span');
+  footerNote.textContent = 'SECURE SESSION / ENCRYPTED LOCAL INPUT';
+  const speedButton = document.createElement('button');
+  speedButton.id = 'intro-speed-toggle';
+  speedButton.type = 'button';
+  speedButton.textContent = '加速输出';
+  footer.append(footerNote, speedButton);
+
+  frame.append(masthead, statusPanel, terminal, footer);
+  overlay.appendChild(frame);
   document.body.prepend(overlay);
+
+  let typingSpeed = 5;
+  speedButton.addEventListener('click', () => {
+    typingSpeed = 0;
+    speedButton.textContent = '输出已加速';
+    speedButton.disabled = true;
+    overlay.classList.add('intro-fast-output');
+  });
+
+  const setIntroStatus = (label, percent) => {
+    statusText.textContent = label;
+    if (typeof percent === 'number') {
+      const value = Math.max(0, Math.min(100, percent));
+      progressBar.style.width = value + '%';
+      statusPercent.textContent = String(value).padStart(2, '0') + '%';
+    }
+  };
+
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    overlay.addEventListener('pointermove', (event) => {
+      const x = (event.clientX / Math.max(window.innerWidth, 1)) * 100;
+      const y = (event.clientY / Math.max(window.innerHeight, 1)) * 100;
+      overlay.style.setProperty('--intro-pointer-x', x + '%');
+      overlay.style.setProperty('--intro-pointer-y', y + '%');
+    }, { passive: true });
+  }
 
   const welcomeSequence = [
     '> 启动 Library-A4 数据库系统...',
@@ -255,6 +333,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function handleCorrect(user) {
+    setIntroStatus('IDENTITY VERIFIED / LOADING ARCHIVE', 100);
     saveIdentity(user);
     let log;
     if (user.greeting === '欢迎您，■■■■■_Lynn') {
@@ -273,10 +352,12 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function handleWrong(input) {
+    setIntroStatus('ACCESS DENIED / RETRY REQUIRED', 100);
     terminal.textContent += `> ${input}\n> 错误。请注意标点符号。\n\n`;
     wrongAttempts.push(input);
     if (wrongAttempts.length >= readerThreshold) {
       printLines(errorLog, () => {
+        setIntroStatus('READER ACCESS / LIMITED', 100);
         sessionStorage.setItem('user-greeting', '欢迎你，读者。');
         sessionStorage.setItem('user-role', 'reader');
         sessionStorage.setItem('intro-done', 'true');
@@ -293,6 +374,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function handleSpecial() {
+    setIntroStatus('SPECIAL ACCESS / OVERRIDE ACCEPTED', 100);
     const log = [
       '> 是的。那是一个美妙的郁金香之夜。尤其是纤细的腰肢与紧致的身材。她的双手铐在栏杆上，她的衣衫凌乱不堪，她的目光愤怒而惊慌，但她却毫无反抗能力。她的哀叹使人迷醉，她的嚎叫令人愉悦，她纤弱而又无助的样子将唤起所有人心中的阴暗与施虐欲。',
       '> 够了，请停下。欢迎您，O5-6先生。您的专属密匙不必完全输入，毕竟黑月也是会害羞的。',
@@ -312,21 +394,23 @@ document.addEventListener('DOMContentLoaded', function() {
   function printLines(lines, callback) {
     let lineIndex = 0;
     let charIndex = 0;
-    const speed = 5;
     function typeChar() {
       if (lineIndex >= lines.length) {
+        if (lines === welcomeSequence) {
+          setIntroStatus('AUTHENTICATION REQUIRED', 100);
+        }
         if (callback) callback();
         return;
       }
       if (charIndex < lines[lineIndex].length) {
         terminal.textContent += lines[lineIndex].charAt(charIndex);
         charIndex++;
-        setTimeout(typeChar, speed);
+        setTimeout(typeChar, typingSpeed);
       } else {
         terminal.textContent += '\n';
         lineIndex++;
         charIndex = 0;
-        setTimeout(typeChar, 5);
+        setTimeout(typeChar, typingSpeed);
       }
       overlay.scrollTop = overlay.scrollHeight;
     }
