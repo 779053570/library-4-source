@@ -344,7 +344,8 @@ body {
 /* 页脚 */
 .footer {
   text-align: center;
-  color: var(--la4-faint);
+  /* Footer metadata must remain readable in both themes (WCAG AA). */
+  color: var(--la4-muted);
   font-size: 0.8rem;
   margin-top: 3rem;
   padding-top: 1rem;
