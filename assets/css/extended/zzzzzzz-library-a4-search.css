@@ -1,0 +1,107 @@
+/* LIBRARY A4 / Pagefind component UI and keyboard focus */
+:root {
+  --pf-text: var(--a4-ink);
+  --pf-text-secondary: var(--a4-muted);
+  --pf-text-muted: var(--a4-dim);
+  --pf-background: var(--a4-panel);
+  --pf-border: var(--a4-line);
+  --pf-border-focus: var(--a4-accent);
+  --pf-skeleton: var(--a4-panel-raised);
+  --pf-skeleton-shine: var(--a4-line);
+  --pf-hover: var(--a4-panel-raised);
+  --pf-mark: var(--a4-accent-bright);
+  --pf-outline-focus: var(--a4-accent-bright);
+  --pf-outline-width: 2px;
+  --pf-outline-offset: 3px;
+  --pf-font: inherit;
+  --pf-input-height: 46px;
+  --pf-input-font-size: 16px;
+  --pf-summary-font-size: .75rem;
+  --pf-result-title-font-size: 1rem;
+  --pf-result-excerpt-font-size: .82rem;
+  --pf-results-gap: 12px;
+  --pf-border-radius: 0px;
+}
+:root[data-theme="light"] {
+  --pf-text: var(--a4-ink);
+  --pf-text-secondary: var(--a4-muted);
+  --pf-text-muted: var(--a4-dim);
+  --pf-background: var(--a4-panel-raised);
+  --pf-border: var(--a4-line);
+  --pf-border-focus: var(--a4-accent);
+  --pf-skeleton: #e6e2d9;
+  --pf-skeleton-shine: #f1eee7;
+  --pf-hover: #e9e5dc;
+  --pf-mark: #75444a;
+  --pf-outline-focus: #75444a;
+}
+.a4-search-panel { display: grid; gap: .75rem; }
+.a4-search-panel pagefind-input { display: block; width: 100%; }
+.a4-search-panel .a4-search-hint {
+  margin: 0;
+  color: var(--a4-dim);
+  font-size: .74rem;
+  line-height: 1.7;
+}
+.a4-search-layout {
+  display: grid;
+  grid-template-columns: minmax(210px, 260px) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.8rem;
+  margin-top: 1.5rem;
+}
+.a4-search-filters {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--a4-line);
+  background: var(--a4-panel);
+}
+.a4-search-filters .a4-eyebrow { margin-bottom: .8rem; }
+.a4-search-filters pagefind-filter-pane { display: block; }
+.a4-search-results-panel { min-width: 0; }
+.a4-search-results-panel pagefind-summary {
+  display: block;
+  min-height: 1.5rem;
+  margin: .25rem 0 1rem;
+  color: var(--a4-muted);
+  font-size: .75rem;
+}
+.a4-search-results-panel pagefind-results { display: block; min-width: 0; }
+.a4-search-page pagefind-input,
+.a4-search-page pagefind-results,
+.a4-search-page pagefind-filter-pane { color-scheme: dark; }
+:root[data-theme="light"] .a4-search-page pagefind-input,
+:root[data-theme="light"] .a4-search-page pagefind-results,
+:root[data-theme="light"] .a4-search-page pagefind-filter-pane { color-scheme: light; }
+.a4-search-page a:focus-visible,
+.a4-search-page button:focus-visible,
+.a4-search-page input:focus-visible,
+.a4-search-page summary:focus-visible,
+.a4-search-page [tabindex]:focus-visible,
+.a4-archive-page a:focus-visible,
+.a4-list-page a:focus-visible,
+.a4-taxonomy-page a:focus-visible,
+.a4-home a:focus-visible,
+.a4-home button:focus-visible,
+.a4-home input:focus-visible {
+  outline: 2px solid var(--a4-accent-bright);
+  outline-offset: 3px;
+}
+.a4-search-page :focus:not(:focus-visible) { outline: none; }
+@media (max-width: 760px) {
+  .a4-search-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .a4-search-filters { padding: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a4-search-page *,
+  .a4-search-page *::before,
+  .a4-search-page *::after,
+  .a4-home *,
+  .a4-home *::before,
+  .a4-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
