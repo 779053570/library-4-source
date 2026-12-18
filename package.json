@@ -1,0 +1,11 @@
+{
+  "name": "library-a4-preview-checks",
+  "private": true,
+  "description": "Browser smoke tests for the Library A4 Hugo preview build",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
