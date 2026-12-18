@@ -136,66 +136,10 @@ document.addEventListener('DOMContentLoaded', function() {
   // ================= 构建DOM =================
   const overlay = document.createElement('div');
   overlay.id = 'intro-overlay';
-  overlay.classList.add('intro-booting');
-
-  // Decorative shell only: the existing terminal and authentication flow stay intact.
-  const frame = document.createElement('div');
-  frame.id = 'intro-frame';
-
-  const masthead = document.createElement('header');
-  masthead.id = 'intro-masthead';
-
-  const brand = document.createElement('div');
-  brand.id = 'intro-brand';
-  brand.innerHTML = '<span class="intro-brand-mark">A4</span><span class="intro-brand-copy"><strong>LIBRARY A4</strong><small>ARCHIVE DATABASE SYSTEM · 档案数据库</small></span>';
-
-  const instance = document.createElement('div');
-  instance.id = 'intro-instance';
-  instance.textContent = 'NODE / 779053570.GITHUB.IO';
-
-  masthead.append(brand, instance);
-
-  const statusPanel = document.createElement('div');
-  statusPanel.id = 'intro-status-panel';
-  const statusLine = document.createElement('div');
-  statusLine.id = 'intro-status-line';
-  const statusLed = document.createElement('span');
-  statusLed.id = 'intro-status-led';
-  const statusText = document.createElement('span');
-  statusText.id = 'intro-status-text';
-  statusText.textContent = 'SYSTEM INITIALIZATION';
-  statusLine.append(statusLed, statusText);
-  statusPanel.append(statusLine);
-
   const terminal = document.createElement('div');
   terminal.id = 'intro-terminal';
-
-  const footer = document.createElement('footer');
-  footer.id = 'intro-footer';
-  const footerNote = document.createElement('span');
-  footerNote.textContent = 'SECURE SESSION / LOCAL AUTHENTICATION';
-  const speedButton = document.createElement('button');
-  speedButton.id = 'intro-speed-toggle';
-  speedButton.type = 'button';
-  speedButton.textContent = '加速输出';
-  footer.append(footerNote, speedButton);
-
-  frame.append(masthead, statusPanel, terminal, footer);
-  overlay.appendChild(frame);
+  overlay.appendChild(terminal);
   document.body.prepend(overlay);
-
-  let typingSpeed = 5;
-  speedButton.addEventListener('click', () => {
-    typingSpeed = 0;
-    speedButton.textContent = '输出已加速';
-    speedButton.disabled = true;
-    overlay.classList.add('intro-fast-output');
-  });
-
-  // Status text reflects the actual authentication state; no simulated progress meter.
-  const setIntroStatus = (label) => {
-    statusText.textContent = label;
-  };
 
   const welcomeSequence = [
     '> 启动 Library-A4 数据库系统...',
@@ -311,7 +255,6 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function handleCorrect(user) {
-    setIntroStatus('IDENTITY VERIFIED / LOADING ARCHIVE', 100);
     saveIdentity(user);
     let log;
     if (user.greeting === '欢迎您，■■■■■_Lynn') {
@@ -330,12 +273,10 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function handleWrong(input) {
-    setIntroStatus('ACCESS DENIED / RETRY REQUIRED', 100);
     terminal.textContent += `> ${input}\n> 错误。请注意标点符号。\n\n`;
     wrongAttempts.push(input);
     if (wrongAttempts.length >= readerThreshold) {
       printLines(errorLog, () => {
-        setIntroStatus('READER ACCESS / LIMITED', 100);
         sessionStorage.setItem('user-greeting', '欢迎你，读者。');
         sessionStorage.setItem('user-role', 'reader');
         sessionStorage.setItem('intro-done', 'true');
@@ -352,7 +293,6 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function handleSpecial() {
-    setIntroStatus('SPECIAL ACCESS / OVERRIDE ACCEPTED', 100);
     const log = [
       '> 是的。那是一个美妙的郁金香之夜。尤其是纤细的腰肢与紧致的身材。她的双手铐在栏杆上，她的衣衫凌乱不堪，她的目光愤怒而惊慌，但她却毫无反抗能力。她的哀叹使人迷醉，她的嚎叫令人愉悦，她纤弱而又无助的样子将唤起所有人心中的阴暗与施虐欲。',
       '> 够了，请停下。欢迎您，O5-6先生。您的专属密匙不必完全输入，毕竟黑月也是会害羞的。',
@@ -372,23 +312,21 @@ document.addEventListener('DOMContentLoaded', function() {
   function printLines(lines, callback) {
     let lineIndex = 0;
     let charIndex = 0;
+    const speed = 5;
     function typeChar() {
       if (lineIndex >= lines.length) {
-        if (lines === welcomeSequence) {
-          setIntroStatus('AUTHENTICATION REQUIRED', 100);
-        }
         if (callback) callback();
         return;
       }
       if (charIndex < lines[lineIndex].length) {
         terminal.textContent += lines[lineIndex].charAt(charIndex);
         charIndex++;
-        setTimeout(typeChar, typingSpeed);
+        setTimeout(typeChar, speed);
       } else {
         terminal.textContent += '\n';
         lineIndex++;
         charIndex = 0;
-        setTimeout(typeChar, typingSpeed);
+        setTimeout(typeChar, 5);
       }
       overlay.scrollTop = overlay.scrollHeight;
     }
@@ -404,7 +342,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const input = document.createElement('input');
     input.id = 'intro-input';
     input.setAttribute('type', 'text');
-    input.setAttribute('aria-label', '输入身份密钥');
     input.setAttribute('autofocus', 'true');
     const cursor = document.createElement('span');
     cursor.id = 'intro-cursor';
