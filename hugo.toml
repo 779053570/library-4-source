@@ -24,15 +24,31 @@ enableRobotsTXT = true
   Title = "library-a4 加载完毕"
   Content = "欢迎回来,■■"
 
+# 主导航：使用现有 Hugo section 路径，不改动任何档案源文件。
 [[menu.main]]
-  name = "分类"
-  url = "/categories/"
+  name = "事相档案"
+  url = "/Case%20File/"
   weight = 10
 
 [[menu.main]]
-  name = "标签"
-  url = "/tags/"
+  name = "人物档案"
+  url = "/Character/"
   weight = 20
+
+[[menu.main]]
+  name = "设定资料"
+  url = "/Settings/"
+  weight = 30
+
+[[menu.main]]
+  name = "时间线"
+  url = "/Timeline/"
+  weight = 40
+
+[[menu.main]]
+  name = "档案检索"
+  url = "/search/"
+  weight = 50
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]

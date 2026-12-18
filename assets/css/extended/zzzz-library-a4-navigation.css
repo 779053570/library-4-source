@@ -1,0 +1,13 @@
+/* LIBRARY A4 / primary navigation refinements */
+#menu { align-items:center; flex-wrap:wrap; }
+#menu a { display:inline-flex; align-items:center; min-height:2rem; position:relative; }
+#menu a.active { color:var(--a4-accent-bright); }
+#menu a.active::after { content:""; position:absolute; left:0; right:0; bottom:-.35rem; height:1px; background:var(--a4-accent); }
+@media (max-width:800px) {
+  #menu { gap:.85rem; }
+  #menu a { font-size:.72rem; }
+}
+@media (max-width:520px) {
+  #menu { gap:.65rem; }
+  #menu a { font-size:.68rem; letter-spacing:.035em; }
+}

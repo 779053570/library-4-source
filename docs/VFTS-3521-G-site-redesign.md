@@ -14,9 +14,9 @@
 6. Prepare an independent preview deployment; never repoint the production Pages source as a shortcut.
 
 ## Phase 1
-- Replaced the home-page presentation with a library dashboard and section navigation.
+- Replaced the home page with a library dashboard and section navigation.
 - Added a responsive visual system through an additive stylesheet.
-- Reworked list and search presentation.
+- Reworked section listing and search presentation.
 - Search results use DOM text nodes rather than interpolated HTML.
 - Public search index behavior remains governed by the existing `access_level` filter in `layouts/index.json`.
 
@@ -26,7 +26,12 @@
 - Replaced HTML-string injection in the front-end access notice with DOM nodes and `textContent`.
 - Access restrictions remain front-end presentation only. Public static output is not confidential.
 
+## Phase 3
+- Replaced the generic category/tag-only main navigation with links to the existing Case File, Character, Settings, Timeline, and Search sections.
+- Kept taxonomy pages available through the existing category/tag URLs.
+- Added compact active-state and mobile navigation styling.
+
 ## Preview
-- Hugo build succeeds on GitHub Actions.
+- Hugo builds succeed on GitHub Actions.
 - The workflow uploads a preview artifact and does not deploy to the production Pages repository.
 - The artifact is built with the production site base URL so relative links remain correct when inspected locally.
