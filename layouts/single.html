@@ -8,7 +8,7 @@
 {{- if eq .Section "Timeline" }}{{ $typeLabel = "CHRONOLOGY / TIMELINE" }}{{ end -}}
 {{- if eq .Section "posts" }}{{ $typeLabel = "NARRATIVE / STORY" }}{{ end -}}
 {{- if eq .Section "Version Update" }}{{ $typeLabel = "BULLETIN / VERSION" }}{{ end -}}
-<main class="main a4-archive-page">
+<div class="main a4-archive-page">
   <article class="post-single a4-archive" data-a4-type="{{ $recordType }}" data-a4-required-level="{{ $requiredLevel }}" {{ if and (le $requiredLevel 0) (not .Params.searchHidden) }}data-pagefind-body{{ end }}>
     <header class="post-header a4-archive-header">
       <div class="a4-archive-kicker">
@@ -70,5 +70,5 @@
       {{- end }}
     </footer>
   </article>
-</main>
+</div>
 {{- end }}
