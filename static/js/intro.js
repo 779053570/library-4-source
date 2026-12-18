@@ -1,3 +1,30 @@
+// sessionStorage can be unavailable in private/restricted browser contexts.
+// Keep the intro flow usable for the current page session with an in-memory fallback.
+const a4Session = (() => {
+  const memory = new Map();
+  let storage = null;
+  try { storage = window.sessionStorage; } catch (_) {}
+
+  return {
+    getItem(key) {
+      try {
+        const value = storage && storage.getItem(key);
+        if (value !== null && value !== undefined) return value;
+      } catch (_) {}
+      return memory.has(key) ? memory.get(key) : null;
+    },
+    setItem(key, value) {
+      const normalized = String(value);
+      memory.set(key, normalized);
+      try { if (storage) storage.setItem(key, normalized); } catch (_) {}
+    },
+    removeItem(key) {
+      memory.delete(key);
+      try { if (storage) storage.removeItem(key); } catch (_) {}
+    }
+  };
+})();
+
 // 把欢迎语写进首页标题下面那一行，并记住它，供刷新后恢复
 function applyHomeGreeting(text) {
   if (!text) return;
@@ -6,7 +33,7 @@ function applyHomeGreeting(text) {
 }
 
 function setHomeGreeting(text) {
-  try { sessionStorage.setItem('user-home-text', text); } catch (e) {}
+  try { a4Session.setItem('user-home-text', text); } catch (e) {}
   applyHomeGreeting(text);
 }
 
@@ -17,8 +44,8 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   // 已经进过场：直接把上次的欢迎语恢复回来。
   // 否则刷新页面后 .home-info p 会退回 hugo.toml 里的默认文案（"欢迎回来,■■"）。
-  if (sessionStorage.getItem('intro-done')) {
-    applyHomeGreeting(sessionStorage.getItem('user-home-text') || sessionStorage.getItem('user-greeting'));
+  if (a4Session.getItem('intro-done')) {
+    applyHomeGreeting(a4Session.getItem('user-home-text') || a4Session.getItem('user-greeting'));
     return;
   }
 
@@ -250,11 +277,11 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function saveIdentity(user) {
-    sessionStorage.setItem('user-greeting', user.greeting);
-    sessionStorage.setItem('user-role', user.role);
+    a4Session.setItem('user-greeting', user.greeting);
+    a4Session.setItem('user-role', user.role);
     if (user.isSpecial) {
       console.log('欧伯莉丝的凝视已降临，观测者权限已被改写。');
-      sessionStorage.setItem('user-role', 'admin');
+      a4Session.setItem('user-role', 'admin');
     }
     notifyIdentityUpdated();
   }
@@ -268,7 +295,7 @@ document.addEventListener('DOMContentLoaded', function() {
       log = [...successLogTemplate, `> ${user.greeting}。`];
     }
     printLines(log, () => {
-      sessionStorage.setItem('intro-done', 'true');
+      a4Session.setItem('intro-done', 'true');
       const homeContent = document.querySelector('.home-info p');
       if (homeContent) {
         setHomeGreeting(user.greeting + '，欢迎回来。');
@@ -282,10 +309,10 @@ document.addEventListener('DOMContentLoaded', function() {
     wrongAttempts.push(input);
     if (wrongAttempts.length >= readerThreshold) {
       printLines(errorLog, () => {
-        sessionStorage.setItem('user-greeting', '欢迎你，读者。');
-        sessionStorage.setItem('user-role', 'reader');
+        a4Session.setItem('user-greeting', '欢迎你，读者。');
+        a4Session.setItem('user-role', 'reader');
         notifyIdentityUpdated();
-        sessionStorage.setItem('intro-done', 'true');
+        a4Session.setItem('intro-done', 'true');
         const homeContent = document.querySelector('.home-info p');
         if (homeContent) {
           setHomeGreeting('欢迎你，读者。');
@@ -303,11 +330,11 @@ document.addEventListener('DOMContentLoaded', function() {
       '> 是的。那是一个美妙的郁金香之夜。尤其是纤细的腰肢与紧致的身材。她的双手铐在栏杆上，她的衣衫凌乱不堪，她的目光愤怒而惊慌，但她却毫无反抗能力。她的哀叹使人迷醉，她的嚎叫令人愉悦，她纤弱而又无助的样子将唤起所有人心中的阴暗与施虐欲。',
       '> 够了，请停下。欢迎您，O5-6先生。您的专属密匙不必完全输入，毕竟黑月也是会害羞的。',
     ];
-    sessionStorage.setItem('user-greeting', '欢迎您，O5-6先生。');
-    sessionStorage.setItem('user-role', 'observer');
+    a4Session.setItem('user-greeting', '欢迎您，O5-6先生。');
+    a4Session.setItem('user-role', 'observer');
     notifyIdentityUpdated();
     printLines(log, () => {
-      sessionStorage.setItem('intro-done', 'true');
+      a4Session.setItem('intro-done', 'true');
       const homeContent = document.querySelector('.home-info p');
       if (homeContent) {
         setHomeGreeting('欢迎您，O5-6先生。');
