@@ -1,0 +1,119 @@
+name: LA4 intro visual review
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "static/js/intro.js"
+      - "assets/css/extended/custom.css"
+      - ".github/workflows/intro-visual-review.yml"
+      - "layouts/**"
+      - "hugo.toml"
+  push:
+    branches: ["vfts3521-g/intro-sequence"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: intro-visual-review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Hugo CLI
+        run: |
+          sudo snap install hugo --channel=extended/stable
+          hugo version
+
+      - name: Install Dart Sass
+        run: sudo snap install dart-sass
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build site
+        env:
+          HUGO_ENVIRONMENT: production
+        run: |
+          hugo --minify --baseURL "http://127.0.0.1:1313/" --buildFuture
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+
+      - name: Serve built site
+        run: |
+          python3 -m http.server 1313 --bind 127.0.0.1 --directory public > /tmp/la4-preview.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:1313/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/la4-preview.log
+          exit 1
+
+      - name: Capture opening at desktop, mobile and reduced motion
+        run: |
+          mkdir -p artifacts
+          node <<'NODE'
+          const { chromium } = require('playwright');
+
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const cases = [
+              { name: 'intro-desktop', viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' },
+              { name: 'intro-mobile', viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' },
+              { name: 'intro-reduced-motion', viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }
+            ];
+
+            for (const item of cases) {
+              const context = await browser.newContext({
+                viewport: item.viewport,
+                reducedMotion: item.reducedMotion
+              });
+              const page = await context.newPage();
+              const errors = [];
+              page.on('pageerror', error => errors.push(error.message));
+              await page.goto('http://127.0.0.1:1313/', { waitUntil: 'domcontentloaded' });
+              const input = page.locator('#intro-input');
+              await input.waitFor({ state: 'visible', timeout: 15000 });
+              const label = await input.getAttribute('aria-label');
+              if (label !== '输入身份密钥') throw new Error('Credential input accessible label missing');
+              const dimensions = await page.evaluate(() => ({
+                viewport: document.documentElement.clientWidth,
+                document: document.documentElement.scrollWidth
+              }));
+              if (dimensions.document > dimensions.viewport) {
+                throw new Error(item.name + ' horizontal overflow: ' + JSON.stringify(dimensions));
+              }
+              await page.screenshot({ path: 'artifacts/' + item.name + '.png', fullPage: true });
+              if (errors.length) throw new Error(item.name + ' page errors: ' + errors.join('; '));
+              await context.close();
+            }
+
+            await browser.close();
+          })().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
+
+      - name: Upload visual review screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: la4-intro-visual-review
+          path: artifacts/*.png
+          if-no-files-found: error
+          retention-days: 7
