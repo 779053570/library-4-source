@@ -51,7 +51,7 @@
   --la4-subheading: #2a2a2a;
   --la4-menu: #5f5f5f;
   --la4-muted: #6b6b6b;
-  --la4-dim: #7a7a7a;
+  --la4-dim: #666666;
   --la4-faint: #9a9a9a;
   --la4-border: #c9c7c0;
   --la4-border-soft: #dbd9d2;
@@ -957,7 +957,13 @@ html {
   border-bottom: 1px solid var(--la4-border-soft);
   border-radius: 0;
   background: transparent;
-  transition: background-color 160ms ease, padding 160ms ease;
+  transition:
+    background-color 160ms ease 0s,
+    padding 160ms ease 0s,
+    border-color 180ms ease 0s,
+    opacity 520ms ease var(--motion-delay, 0ms),
+    transform 620ms cubic-bezier(.2,.7,.2,1) var(--motion-delay, 0ms),
+    filter 620ms ease var(--motion-delay, 0ms);
 }
 .main .post-entry:first-of-type {
   border-top: 1px solid var(--la4-border-soft);
@@ -970,6 +976,7 @@ html {
 /* 标题（第 1 列） */
 .main .post-entry > a {
   grid-column: 1;
+  grid-row: 1;
   min-width: 0;
   margin: 0;
   font-size: 0.98rem;
@@ -988,6 +995,7 @@ html {
 /* 摘要（第 2 列） */
 .main .post-entry .post-summary {
   grid-column: 2;
+  grid-row: 1;
   min-width: 0;
   margin: 0;
   color: var(--la4-muted);
@@ -1003,6 +1011,7 @@ html {
 /* 日期 / 元数据（第 3 列） */
 .main .post-entry .post-meta {
   grid-column: 3;
+  grid-row: 1;
   min-width: 0;
   margin: 0;
   color: var(--la4-dim);
@@ -1060,9 +1069,12 @@ html {
         transparent 72%
       );
     transition:
-      background-color 180ms ease,
-      border-color 180ms ease,
-      padding 180ms cubic-bezier(.2,.7,.2,1);
+      background-color 180ms ease 0s,
+      border-color 180ms ease 0s,
+      padding 180ms cubic-bezier(.2,.7,.2,1) 0s,
+      opacity 520ms ease var(--motion-delay, 0ms),
+      transform 620ms cubic-bezier(.2,.7,.2,1) var(--motion-delay, 0ms),
+      filter 620ms ease var(--motion-delay, 0ms);
   }
   /* 悬停时保留指针光晕：必须显式盖过上面 :hover 的 `background: var(--la4-hover-bg)` 简写 */
   .main .post-entry:hover {
@@ -1134,5 +1146,15 @@ html {
   }
   .main .post-entry:active {
     background-color: var(--la4-surface);
+  }
+}
+
+/* Print: reveal 动画元素在打印时必须全部可见 */
+@media print {
+  .motion-ready .motion-reveal {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }
