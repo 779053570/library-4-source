@@ -302,8 +302,8 @@
 /* Small screens: keep the record hierarchy, not the desktop geometry. */
 @media (max-width: 900px) {
   .a4-hero::before {
-    right: -5rem;
-    width: min(76vw, 560px);
+    right: 0;
+    width: min(100%, 560px);
     opacity: .5;
   }
 
@@ -320,8 +320,8 @@
 @media (max-width: 760px) {
   .a4-hero::before {
     top: -1rem;
-    right: -6rem;
-    width: min(105vw, 480px);
+    right: 0;
+    width: min(100%, 480px);
     opacity: .42;
   }
 
