@@ -162,8 +162,7 @@
 .a4-home .a4-search-form input {
   appearance: none;
   -webkit-appearance: none;
-  background: transparent !important;
-  background-color: transparent !important;
+  background-color: var(--a4-panel-raised) !important;
   color: var(--a4-ink) !important;
   caret-color: var(--a4-accent-bright);
 }
