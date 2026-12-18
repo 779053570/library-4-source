@@ -1,0 +1,52 @@
+const { test, expect } = require('@playwright/test');
+
+test('homepage exposes archive collections and a search route', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.a4-hero h1')).toBeVisible();
+  await expect(page.locator('.a4-search-form')).toBeVisible();
+  await expect(page.locator('.a4-collection-card').first()).toBeVisible();
+  await expect(page.locator('a[href="/search/"]').first()).toHaveAttribute('href', '/search/');
+});
+
+test('taxonomy terms resolve to real term pages', async ({ page }) => {
+  await page.goto('/categories/');
+  const firstTerm = page.locator('.a4-taxonomy-card').first();
+  await expect(firstTerm).toBeVisible();
+  const href = await firstTerm.getAttribute('href');
+  expect(href).toBeTruthy();
+  await page.goto(href);
+  await expect(page.locator('.a4-page-heading h1')).toBeVisible();
+  await expect(page.locator('.a4-index-shortcuts a[href="/search/"]')).toBeVisible();
+});
+
+test('Pagefind returns public Chinese archive records but not restricted records', async ({ page }) => {
+  await page.goto('/search/');
+  await expect(page.locator('pagefind-input')).toBeVisible();
+
+  const publicMatches = await page.evaluate(async () => {
+    const pagefind = await import('/pagefind/pagefind.js');
+    const search = await pagefind.search('礼物');
+    return Promise.all(search.results.slice(0, 20).map(async (result) => {
+      const data = await result.data();
+      return { title: data.meta && data.meta.title, url: data.url };
+    }));
+  });
+  expect(publicMatches.some((result) => result.title === '礼物')).toBeTruthy();
+
+  const restrictedMatches = await page.evaluate(async () => {
+    const pagefind = await import('/pagefind/pagefind.js');
+    const search = await pagefind.search('A01-洛千秋');
+    return Promise.all(search.results.map(async (result) => (await result.data()).url));
+  });
+  expect(restrictedMatches.some((url) => url.includes('/Character/A01-'))).toBeFalsy();
+});
+
+test('mobile homepage does not introduce horizontal page overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth
+  }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport + 1);
+});
