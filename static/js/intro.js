@@ -136,6 +136,11 @@ document.addEventListener('DOMContentLoaded', function() {
   // ================= 构建DOM =================
   const overlay = document.createElement('div');
   overlay.id = 'intro-overlay';
+  const logo = document.createElement('div');
+  logo.id = 'intro-identity-mark';
+  logo.setAttribute('aria-hidden', 'true');
+  logo.innerHTML = '<svg viewBox="0 0 600 600" role="presentation" focusable="false"><circle class="mark-halo" cx="300" cy="300" r="246"/><circle class="mark-halo" cx="300" cy="300" r="218"/><g class="mark-orbit"><ellipse cx="300" cy="300" rx="252" ry="104"/><ellipse cx="300" cy="300" rx="252" ry="104" transform="rotate(60 300 300)"/></g><g class="mark-orbit alt"><ellipse cx="300" cy="300" rx="214" ry="142"/><ellipse cx="300" cy="300" rx="214" ry="142" transform="rotate(60 300 300)"/></g><circle class="mark-core" cx="300" cy="300" r="142"/><path class="mark-crosshair" d="M300 70V530M70 300H530M137 137L463 463M463 137L137 463"/><path class="mark-glyph" d="M218 382L300 190L382 382M247 316H353M265 358H335M300 190V410M208 410H392"/><circle class="mark-node" cx="300" cy="190" r="5"/><circle class="mark-node" cx="218" cy="382" r="4"/><circle class="mark-node" cx="382" cy="382" r="4"/><circle class="mark-node" cx="300" cy="300" r="5"/></svg>';
+  overlay.appendChild(logo);
   const terminal = document.createElement('div');
   terminal.id = 'intro-terminal';
   overlay.appendChild(terminal);
