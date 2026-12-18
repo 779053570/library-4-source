@@ -1,6 +1,6 @@
 {{- define "main" }}
 {{- if eq .Kind "taxonomy" }}
-<main class="main a4-taxonomy-page">
+<div class="main a4-taxonomy-page">
   <header class="a4-page-heading">
     <p class="a4-eyebrow">LIBRARY A4 / TAXONOMY</p>
     <h1>{{ .Title }}</h1>
@@ -34,9 +34,9 @@
     {{- end }}
   </div>
   <p class="a4-index-footnote">分类与标签只描述档案之间的索引关系，不改变档案原始内容。</p>
-</main>
+</div>
 {{- else }}
-<main class="main a4-list-page">
+<div class="main a4-list-page">
   <header class="a4-page-heading">
     <p class="a4-eyebrow">LIBRARY A4 / INDEX</p>
     <h1>{{ .Title }}</h1>
@@ -71,6 +71,6 @@
     {{- end -}}
   </div>
   <p class="a4-index-footnote">受限记录会根据当前会话身份显示或隐藏。此功能仅用于前端叙事与界面体验。</p>
-</main>
+</div>
 {{- end }}
 {{- end }}
