@@ -105,3 +105,70 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Keep Pagefind's shadow-DOM controls inside the archive theme.
+   The bundled component stylesheet loads after the site bundle, so scope
+   tokens to this page instead of relying on :root declaration order. */
+.a4-search-page {
+  --pf-text: var(--a4-ink);
+  --pf-text-secondary: var(--a4-muted);
+  --pf-text-muted: var(--a4-dim);
+  --pf-background: var(--a4-panel);
+  --pf-border: var(--a4-line-strong);
+  --pf-border-focus: var(--a4-accent);
+  --pf-skeleton: var(--a4-panel-raised);
+  --pf-skeleton-shine: var(--a4-line);
+  --pf-hover: var(--a4-panel-hover);
+  --pf-mark: var(--a4-accent-bright);
+  --pf-scroll-shadow: rgba(0, 0, 0, .22);
+  --pf-outline-focus: var(--a4-accent-bright);
+  --pf-outline-width: 2px;
+  --pf-outline-offset: 3px;
+  --pf-font: var(--a4-sans);
+  --pf-input-height: 46px;
+  --pf-input-font-size: 16px;
+  --pf-summary-font-size: .75rem;
+  --pf-result-title-font-size: 1rem;
+  --pf-result-excerpt-font-size: .82rem;
+  --pf-results-gap: 12px;
+  --pf-border-radius: 2px;
+}
+
+:root[data-theme="light"] .a4-search-page {
+  --pf-text: var(--a4-ink);
+  --pf-text-secondary: var(--a4-muted);
+  --pf-text-muted: var(--a4-dim);
+  --pf-background: var(--a4-panel-raised);
+  --pf-border: var(--a4-line-strong);
+  --pf-border-focus: var(--a4-accent);
+  --pf-skeleton: #e6e2d9;
+  --pf-skeleton-shine: #f1eee7;
+  --pf-hover: #e9e5dc;
+  --pf-mark: var(--a4-accent-bright);
+  --pf-scroll-shadow: rgba(43, 43, 36, .10);
+  --pf-outline-focus: var(--a4-accent-bright);
+}
+
+/* The home quick-search is a native input, not a Pagefind component. */
+.a4-home {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] .a4-home {
+  color-scheme: light;
+}
+
+.a4-home .a4-search-form input {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--a4-ink) !important;
+  caret-color: var(--a4-accent-bright);
+}
+
+.a4-home .a4-search-form input::placeholder {
+  color: var(--a4-dim);
+  opacity: 1;
+}
