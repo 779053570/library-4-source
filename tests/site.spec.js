@@ -94,3 +94,68 @@ test('core archive interfaces have no detected WCAG A/AA violations', async ({ p
     expect(results.violations, `${route} accessibility violations:\n${summary}`).toEqual([]);
   }
 });
+
+test('custom page templates retain one top-level main landmark', async ({ page }) => {
+  const routes = [
+    '/',
+    '/Case-File/',
+    '/Character/',
+    '/Case-File/LA4-0001-三位一体/',
+    '/categories/',
+    '/categories/事相/',
+    '/tags/',
+    '/tags/七列神/',
+    '/search/'
+  ];
+
+  for (const route of routes) {
+    await page.goto(route);
+    const main = page.locator('main');
+    await expect(main, `${route} should expose exactly one main landmark`).toHaveCount(1);
+    const parentId = await main.evaluate((element) => element.parentElement?.id || '');
+    expect(parentId, `${route} main landmark should be a top-level page landmark`).toBe('top');
+  }
+});
+
+test('capture visual review snapshots for key page types, themes, and viewports', async ({ page }) => {
+  const fs = require('fs');
+  const path = require('path');
+  const outputDirectory = path.join(process.cwd(), 'public', 'visual-review');
+  fs.mkdirSync(outputDirectory, { recursive: true });
+
+  await page.addInitScript(() => {
+    try { sessionStorage.setItem('intro-done', 'true'); } catch (_) {}
+  });
+
+  const routes = [
+    { name: 'home', path: '/', fullPage: true },
+    { name: 'section', path: '/Case-File/', fullPage: true },
+    { name: 'archive', path: '/Case-File/LA4-0001-三位一体/', fullPage: false },
+    { name: 'taxonomy', path: '/categories/', fullPage: true },
+    { name: 'term', path: '/categories/事相/', fullPage: true },
+    { name: 'search', path: '/search/', fullPage: false }
+  ];
+  const viewports = [
+    { name: 'desktop', width: 1440, height: 1000 },
+    { name: 'mobile', width: 390, height: 844 }
+  ];
+  const themes = ['light', 'dark'];
+
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    for (const theme of themes) {
+      for (const route of routes) {
+        await page.goto(route.path, { waitUntil: 'networkidle' });
+        await page.evaluate((value) => {
+          document.documentElement.dataset.theme = value;
+        }, theme);
+        await page.evaluate(() => document.fonts.ready);
+        const filename = `${viewport.name}-${theme}-${route.name}.png`;
+        await page.screenshot({
+          path: path.join(outputDirectory, filename),
+          fullPage: route.fullPage
+        });
+      }
+    }
+  }
+});
