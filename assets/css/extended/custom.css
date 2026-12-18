@@ -1158,3 +1158,279 @@ html {
     filter: none !important;
   }
 }
+
+
+/* ============================================================
+   LA4 INTRO SEQUENCE — visual shell around the existing terminal.
+   Authentication and identity logic remain in intro.js unchanged.
+   ============================================================ */
+#intro-overlay {
+  isolation: isolate;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background-color: #050505;
+  background-image:
+    radial-gradient(ellipse at var(--intro-pointer-x, 50%) var(--intro-pointer-y, 42%), rgba(197, 155, 155, .075), transparent 42%),
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+    radial-gradient(ellipse at center, #101010 0%, #050505 68%);
+  background-size: auto, 42px 42px, 42px 42px, auto;
+  transition: opacity .85s ease, visibility .85s ease;
+}
+#intro-overlay::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .16;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgba(255,255,255,.035) 4px
+  );
+}
+#intro-overlay::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(197,155,155,.42), transparent);
+  box-shadow: 0 0 18px rgba(197,155,155,.16);
+  animation: intro-scan 8s linear 1.2s infinite;
+}
+#intro-frame {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 960px);
+  min-height: calc(100dvh - clamp(2rem, 6vw, 5rem));
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: intro-frame-in .9s cubic-bezier(.2,.7,.2,1) .12s forwards;
+}
+#intro-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .35rem 0 1.15rem;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+#intro-brand {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  min-width: 0;
+}
+.intro-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid rgba(197,155,155,.55);
+  color: #d9b5b5;
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  box-shadow: inset 0 0 18px rgba(197,155,155,.08), 0 0 18px rgba(197,155,155,.06);
+}
+.intro-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  letter-spacing: .13em;
+}
+.intro-brand-copy strong {
+  color: #e4e0df;
+  font-size: .82rem;
+  font-weight: 600;
+}
+.intro-brand-copy small {
+  color: #777;
+  font-size: .58rem;
+  letter-spacing: .16em;
+}
+#intro-instance {
+  color: #666;
+  font-size: .62rem;
+  letter-spacing: .12em;
+  text-align: right;
+}
+#intro-status-panel {
+  padding: 1.25rem 0 .85rem;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+#intro-status-line {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: #9b9998;
+  font-size: .66rem;
+  letter-spacing: .13em;
+}
+#intro-status-led {
+  width: .42rem;
+  height: .42rem;
+  border-radius: 50%;
+  background: #b58e8e;
+  box-shadow: 0 0 10px rgba(197,155,155,.55);
+  animation: intro-led-pulse 2.4s ease-in-out infinite;
+}
+#intro-status-percent {
+  margin-left: auto;
+  color: #c6a1a1;
+  font-variant-numeric: tabular-nums;
+}
+#intro-progress-track {
+  height: 2px;
+  margin-top: .75rem;
+  overflow: hidden;
+  background: rgba(255,255,255,.09);
+}
+#intro-progress-bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #765b5b, #d0aaaa);
+  box-shadow: 0 0 12px rgba(197,155,155,.42);
+  transition: width .24s ease;
+}
+#intro-terminal {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  min-height: 14rem;
+  margin: 0;
+  padding: 1.55rem 0 1.25rem;
+  color: #c8c5c3;
+  font-size: clamp(.76rem, .9vw, .88rem);
+  line-height: 1.85;
+  text-shadow: 0 0 12px rgba(220,205,205,.08);
+}
+#intro-input-line {
+  padding: .55rem .75rem;
+  border: 1px solid rgba(197,155,155,.26);
+  background: rgba(197,155,155,.035);
+  box-shadow: inset 0 0 18px rgba(197,155,155,.025);
+}
+#intro-prompt {
+  color: #c59b9b;
+}
+#intro-input {
+  color: #f0e8e8;
+}
+#intro-input:focus {
+  outline: none;
+}
+#intro-cursor {
+  background: #d5b2b2;
+  box-shadow: 0 0 9px rgba(213,178,178,.35);
+}
+#intro-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .85rem 0 .15rem;
+  border-top: 1px solid rgba(255,255,255,.1);
+  color: #555;
+  font-size: .58rem;
+  letter-spacing: .12em;
+}
+#intro-speed-toggle {
+  padding: .38rem .65rem;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 2px;
+  background: transparent;
+  color: #999;
+  font: inherit;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+#intro-speed-toggle:hover,
+#intro-speed-toggle:focus-visible {
+  border-color: rgba(197,155,155,.6);
+  color: #dfc1c1;
+  background: rgba(197,155,155,.07);
+  outline: none;
+}
+#intro-speed-toggle:disabled {
+  color: #6f6262;
+  border-color: rgba(197,155,155,.18);
+  cursor: default;
+}
+#intro-overlay.fade-out #intro-frame {
+  transform: translateY(-8px) scale(.99);
+  opacity: 0;
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+}
+@keyframes intro-frame-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes intro-scan {
+  0% { transform: translateY(0); opacity: 0; }
+  8% { opacity: .7; }
+  92% { opacity: .7; }
+  100% { transform: translateY(135vh); opacity: 0; }
+}
+@keyframes intro-led-pulse {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+@media (max-width: 600px) {
+  #intro-overlay {
+    padding: 1rem;
+  }
+  #intro-frame {
+    min-height: calc(100dvh - 2rem);
+  }
+  #intro-instance {
+    max-width: 42%;
+    overflow-wrap: anywhere;
+    font-size: .52rem;
+  }
+  #intro-brand {
+    gap: .6rem;
+  }
+  .intro-brand-mark {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .intro-brand-copy strong {
+    font-size: .72rem;
+  }
+  .intro-brand-copy small {
+    font-size: .48rem;
+  }
+  #intro-terminal {
+    font-size: .72rem;
+    line-height: 1.75;
+    padding: 1.1rem 0;
+  }
+  #intro-footer {
+    font-size: .5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #intro-overlay::after,
+  #intro-status-led {
+    animation: none !important;
+  }
+  #intro-frame {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  #intro-progress-bar,
+  #intro-speed-toggle,
+  #intro-overlay {
+    transition: none !important;
+  }
+}
