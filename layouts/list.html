@@ -1,24 +1,31 @@
 {{- define "main" }}
-<main class="main">
-  {{- if .Title }}
-  <header class="page-header">
+<main class="main a4-list-page">
+  <header class="a4-page-heading">
+    <p class="a4-eyebrow">LIBRARY A4 / INDEX</p>
     <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="a4-page-description">{{ . }}</p>{{ end }}
+    <div class="a4-page-rule"><span>RECORD INDEX</span><span>{{ len .Pages }} ITEMS</span></div>
   </header>
-  {{- end }}
 
-  {{- $pages := .Pages }}
-  {{- if .IsHome }}
-    {{- $pages = where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
-  {{- end }}
-
-  {{- range $pages }}
-    <div class="post-entry" data-access-level="{{ .Params.access_level | default 0 }}">
-      <a href="{{ .Permalink }}">{{ .Title }}</a>
-      <span class="post-meta">{{ .Date.Format "2006-01-02" }}</span>
-      {{- with .Params.summary }}
-        <div class="post-summary">{{ . }}</div>
-      {{- end }}
-    </div>
-  {{- end }}
+  <div class="a4-record-list">
+    {{- $pages := .Pages -}}
+    {{- if .IsHome -}}
+      {{- $pages = where .Site.RegularPages "Type" "in" .Site.Params.mainSections -}}
+    {{- end -}}
+    {{- range $pages -}}
+      {{- if and (not .Params.searchHidden) (le (int (.Params.access_level | default 0)) 0) }}
+        <article class="a4-record-row">
+          <div class="a4-record-main">
+            <a class="a4-record-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            {{ with .Params.summary }}<p class="a4-record-summary">{{ . }}</p>{{ end }}
+          </div>
+          <div class="a4-record-meta">
+            {{ with .Params.categories }}<span>{{ delimit . " / " }}</span>{{ end }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+          </div>
+        </article>
+      {{- end -}}
+    {{- end -}}
+  </div>
 </main>
 {{- end }}
