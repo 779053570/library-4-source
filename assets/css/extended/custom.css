@@ -909,3 +909,28 @@ html {
   .index-result:nth-child(5),
   .search-result:nth-child(5) { animation-delay: 100ms; }
 }
+
+
+/* Keyboard focus feedback: make the same motion cues available without a pointer. */
+@media (prefers-reduced-motion: no-preference) {
+  .index-section-card:focus-visible {
+    outline: 2px solid var(--la4-accent);
+    outline-offset: 3px;
+    transform: translateY(-2px);
+    color: var(--la4-title);
+  }
+  .index-section-card:focus-visible::after {
+    transform: translateX(130%);
+  }
+  #menu a:focus-visible,
+  .post-entry a:focus-visible,
+  .terms-tags a:focus-visible,
+  .post-content a:focus-visible,
+  .home-more-link:focus-visible {
+    outline: 1px solid var(--la4-accent);
+    outline-offset: 3px;
+  }
+  .index-section-card:active {
+    transform: translateY(-1px) scale(.995);
+  }
+}
