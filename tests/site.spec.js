@@ -80,7 +80,7 @@ test('core archive interfaces have no detected WCAG A/AA violations', async ({ p
 
   for (const route of ['/', '/categories/', '/search/']) {
     await page.goto(route);
-    await expect(page.locator('main')).toBeVisible();
+    await expect(page.locator('main').first()).toBeVisible();
 
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
