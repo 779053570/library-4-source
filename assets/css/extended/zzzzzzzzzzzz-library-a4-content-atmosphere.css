@@ -1,0 +1,193 @@
+/* VFTS 3521-G / archive content atmosphere
+   Reframe the legacy attachment and notice components as deliberate archive
+   furniture. Scoped to archive bodies; original records and interaction logic
+   remain untouched. */
+
+.a4-archive-content {
+  --a4-notice-ink: #c5a16d;
+  --a4-notice-wash: rgba(197, 161, 109, .075);
+}
+
+:root[data-theme="light"] .a4-archive-content {
+  --a4-notice-ink: #805d2c;
+  --a4-notice-wash: rgba(128, 93, 44, .07);
+}
+
+/* Attachments and nested access reveals */
+.a4-archive-content .inline-colmod {
+  display: block;
+  margin: 1.15rem 0;
+}
+
+.a4-archive-content > .inline-colmod {
+  margin-block: 1.6rem;
+}
+
+.a4-archive-content .collapsible-link {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: .62rem .9rem;
+  border: 1px solid color-mix(in srgb, var(--a4-accent) 48%, var(--a4-line-strong));
+  border-left: 3px solid var(--a4-accent);
+  background: linear-gradient(100deg, var(--a4-accent-wash), var(--a4-panel) 88%);
+  color: var(--a4-ink);
+  font-family: var(--a4-mono);
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .035em;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  transition: border-color .18s ease, background-color .18s ease, color .18s ease;
+}
+
+.a4-archive-content .collapsible-link::before {
+  content: "▸";
+  flex: 0 0 auto;
+  color: var(--a4-accent-bright);
+  font-size: .9rem;
+}
+
+.a4-archive-content .inline-colmod:has(> .collapsible-content.active) > .collapsible-link {
+  border-bottom-color: transparent;
+  background: var(--a4-panel);
+}
+
+.a4-archive-content .inline-colmod:has(> .collapsible-content.active) > .collapsible-link::before {
+  content: "▾";
+}
+
+.a4-archive-content .collapsible-link:hover {
+  border-color: var(--a4-accent);
+  background: var(--a4-accent-wash);
+  color: var(--a4-accent-bright);
+  text-decoration: none;
+}
+
+.a4-archive-content .collapsible-content.active {
+  margin: 0;
+  padding: clamp(.9rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--a4-line-strong);
+  border-top-color: color-mix(in srgb, var(--a4-accent) 45%, var(--a4-line-strong));
+  background:
+    linear-gradient(135deg, var(--a4-accent-wash), transparent 42%),
+    var(--a4-panel);
+  color: var(--a4-ink);
+  line-height: 1.9;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .025);
+}
+
+.a4-archive-content .collapsible-content.active > :first-child {
+  margin-top: 0;
+}
+
+.a4-archive-content .collapsible-content.active > :last-child {
+  margin-bottom: 0;
+}
+
+.a4-archive-content .collapsible-content .inline-colmod {
+  margin-block: 1rem;
+}
+
+.a4-archive-content .collapsible-content .collapsible-content.active {
+  margin-top: .65rem;
+  background-color: color-mix(in srgb, var(--a4-panel-raised) 76%, transparent);
+}
+
+/* Institutional warnings: visually distinct from ordinary quotations */
+.a4-archive-content .notice-clean {
+  position: relative;
+  margin: 1.5rem 0;
+  padding: 1rem 1.15rem 1.05rem;
+  border: 1px solid color-mix(in srgb, var(--a4-notice-ink) 38%, var(--a4-line));
+  border-left: 3px solid var(--a4-notice-ink);
+  background: linear-gradient(110deg, var(--a4-notice-wash), transparent 82%);
+  color: var(--a4-ink);
+  text-align: left;
+  line-height: 1.85;
+}
+
+.a4-archive-content .notice-clean .notice-title {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0 0 .55rem;
+  color: var(--a4-notice-ink);
+  font-family: var(--a4-mono);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  line-height: 1.6;
+}
+
+.a4-archive-content .notice-clean .notice-title::before {
+  content: "!";
+  display: inline-grid;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: .68rem;
+}
+
+.a4-archive-content .notice-clean .notice-body {
+  margin: 0;
+  color: var(--a4-ink);
+  font-size: .9rem;
+  line-height: 1.9;
+}
+
+.a4-archive-content .notice-clean .notice-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Scene fragments and quoted dialogue retain a quiet editorial rhythm. */
+.a4-archive-content blockquote {
+  padding: .95rem 1.25rem;
+  border-left-width: 3px;
+  background: linear-gradient(100deg, var(--a4-accent-wash), transparent 88%);
+}
+
+.a4-archive-content blockquote > :first-child {
+  margin-top: 0;
+}
+
+.a4-archive-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.a4-archive-content blockquote p {
+  margin-block: .35rem;
+}
+
+@media (max-width: 760px) {
+  .a4-archive-content .collapsible-link {
+    width: 100%;
+    padding: .7rem .8rem;
+  }
+
+  .a4-archive-content .collapsible-content.active {
+    padding: .9rem;
+  }
+
+  .a4-archive-content .notice-clean {
+    margin: 1.2rem 0;
+    padding: .85rem .9rem;
+  }
+
+  .a4-archive-content blockquote {
+    margin-inline: 0;
+    padding: .8rem .95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a4-archive-content .collapsible-link {
+    transition: none;
+  }
+}
