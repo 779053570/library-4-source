@@ -3,36 +3,63 @@
   <header class="a4-page-heading">
     <p class="a4-eyebrow">LIBRARY A4 / SEARCH ENGINE</p>
     <h1>档案检索</h1>
-    <p class="a4-page-description">搜索公开索引中的档案、人物与设定。部分记录可能不出现在公开检索结果中。</p>
+    <p class="a4-page-description">检索公开索引中的档案、人物与设定。受限记录不会进入全文索引，可通过对应栏目查看其权限状态。</p>
+    <nav class="a4-index-shortcuts" aria-label="资料索引"><a href="{{ "categories/" | relURL }}">分类索引 ↗</a><a href="{{ "tags/" | relURL }}">标签索引 ↗</a></nav>
   </header>
   <div class="a4-search-panel">
     <label class="a4-sr-only" for="searchInput">输入检索关键词</label>
     <input id="searchInput" class="search-page-input" type="search" placeholder="输入关键词、编号或名称……" autocomplete="off">
-    <p class="a4-search-hint">支持标题、正文摘要、标签与分类检索。</p>
+    <p class="a4-search-hint">支持标题、正文、摘要、标签与分类检索。点击结果中的分类或标签可继续缩小范围。</p>
   </div>
-  <p id="a4-search-status" class="a4-search-status" role="status" aria-live="polite"></p>
+  <p id="a4-search-status" class="a4-search-status" role="status" aria-live="polite">输入关键词以开始检索。</p>
   <ul id="searchResults" class="a4-search-results"></ul>
 </main>
-
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
 <script>
 (async function () {
   const input = document.getElementById('searchInput');
   const container = document.getElementById('searchResults');
   const status = document.getElementById('a4-search-status');
+  if (!input || !container || !status) return;
   const params = new URLSearchParams(window.location.search);
   input.value = params.get('q') || params.get('s') || '';
 
+  function appendTaxonomy(parent, links, className) {
+    if (!Array.isArray(links) || !links.length) return;
+    const group = document.createElement('div');
+    group.className = className;
+    links.forEach((entry) => {
+      if (!entry || typeof entry.name !== 'string' || typeof entry.url !== 'string') return;
+      try {
+        const target = new URL(entry.url, window.location.origin);
+        if (target.origin !== window.location.origin) return;
+        const link = document.createElement('a');
+        link.href = target.href;
+        link.textContent = entry.name;
+        group.appendChild(link);
+      } catch (_) {}
+    });
+    if (group.childElementCount) parent.appendChild(group);
+  }
+
   function renderResults(results) {
     container.replaceChildren();
-    if (!input.value.trim()) {
+    const query = input.value.trim();
+    if (!query) {
       status.textContent = '输入关键词以开始检索。';
       return;
     }
-    status.textContent = results.length ? '找到 ' + results.length + ' 条匹配记录。' : '未找到相关记录。';
+    status.textContent = results.length ? '找到 ' + results.length + ' 条公开记录。' : '未找到相关公开记录。';
     results.forEach(({ item }) => {
       const li = document.createElement('li');
       li.className = 'a4-search-result';
+      const meta = document.createElement('div');
+      meta.className = 'a4-search-result-meta';
+      const section = document.createElement('span');
+      section.textContent = item.section || 'ARCHIVE';
+      const date = document.createElement('time');
+      date.textContent = item.date || '';
+      meta.append(section, date);
       const link = document.createElement('a');
       link.className = 'a4-search-result-title';
       link.textContent = item.title || '无标题';
@@ -44,7 +71,9 @@
       const summary = document.createElement('p');
       summary.className = 'a4-search-result-summary';
       summary.textContent = item.summary ? String(item.summary).slice(0, 220) : '';
-      li.append(link, summary);
+      li.append(meta, link, summary);
+      appendTaxonomy(li, item.categoryLinks, 'a4-search-result-taxonomy');
+      appendTaxonomy(li, item.tagLinks, 'a4-search-result-taxonomy a4-search-result-tags');
       container.appendChild(li);
     });
   }
@@ -53,12 +82,8 @@
     const response = await fetch('{{ "index.json" | relURL }}');
     if (!response.ok) throw new Error('index unavailable');
     const data = await response.json();
-    const fuse = new Fuse(data, {
-      keys: ['title', 'content', 'summary', 'tags', 'categories'],
-      threshold: 0.32,
-      includeScore: true,
-      minMatchCharLength: 2
-    });
+    if (typeof Fuse !== 'function') throw new Error('search library unavailable');
+    const fuse = new Fuse(data, { keys: ['title', 'content', 'summary', 'tags', 'categories'], threshold: 0.32, includeScore: true, minMatchCharLength: 2 });
     const runSearch = () => {
       const query = input.value.trim();
       const url = new URL(window.location.href);
@@ -69,7 +94,7 @@
     input.addEventListener('input', runSearch);
     runSearch();
   } catch (_) {
-    status.textContent = '检索索引暂时无法载入，请稍后重试。';
+    status.textContent = '检索索引或搜索组件暂时无法载入，请稍后重试。';
   }
 })();
 </script>

@@ -1,10 +1,19 @@
 {{- define "main" }}
+{{- $requiredLevel := int (.Params.access_level | default 0) -}}
+{{- $recordType := .Section | urlize -}}
+{{- $typeLabel := "ARCHIVE RECORD" -}}
+{{- if eq .Section "Case File" }}{{ $typeLabel = "ANOMALY / CASE FILE" }}{{ end -}}
+{{- if eq .Section "Character" }}{{ $typeLabel = "PERSONNEL / CHARACTER" }}{{ end -}}
+{{- if eq .Section "Settings" }}{{ $typeLabel = "REFERENCE / SETTING" }}{{ end -}}
+{{- if eq .Section "Timeline" }}{{ $typeLabel = "CHRONOLOGY / TIMELINE" }}{{ end -}}
+{{- if eq .Section "posts" }}{{ $typeLabel = "NARRATIVE / STORY" }}{{ end -}}
+{{- if eq .Section "Version Update" }}{{ $typeLabel = "BULLETIN / VERSION" }}{{ end -}}
 <main class="main a4-archive-page">
-  <article class="post-single a4-archive">
+  <article class="post-single a4-archive" data-a4-type="{{ $recordType }}" data-a4-required-level="{{ $requiredLevel }}">
     <header class="post-header a4-archive-header">
       <div class="a4-archive-kicker">
-        <span>LIBRARY A4 / ARCHIVE RECORD</span>
-        {{ with .Section }}<span>{{ upper . }}</span>{{ end }}
+        <span>LIBRARY A4 / {{ $typeLabel }}</span>
+        <span class="a4-archive-level">LEVEL {{ $requiredLevel }}</span>
       </div>
       {{ partial "breadcrumbs.html" . }}
       <h1 class="post-title">{{ .Title }}</h1>
@@ -14,19 +23,18 @@
       <div class="a4-archive-meta">
         <span><small>收录日期</small><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></span>
         <span><small>预计阅读</small>{{ .ReadingTime }} 分钟</span>
-        <span><small>访问等级</small><strong class="a4-level-label" data-level="{{ .Params.access_level | default 0 }}">LEVEL {{ .Params.access_level | default 0 }}</strong></span>
+        <span><small>访问等级</small><strong class="a4-level-label">LEVEL {{ $requiredLevel }}</strong></span>
+        <span class="a4-session-status"><small>当前身份</small><strong data-a4-role-label>访客 / READER</strong></span>
       </div>
       {{- with .Params.categories }}
-      <div class="a4-archive-taxonomy"><small>分类</small>{{ range . }}<a href="{{ "categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}</div>
+      <div class="a4-archive-taxonomy"><small>分类</small>{{ range . }}<a href="{{ printf "categories/%s/" (. | urlize) | relURL }}">{{ . }}</a>{{ end }}</div>
       {{- end }}
       {{- with .Params.tags }}
-      <div class="a4-archive-taxonomy"><small>标签</small>{{ range . }}<a href="{{ "tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}</div>
+      <div class="a4-archive-taxonomy"><small>标签</small>{{ range . }}<a href="{{ printf "tags/%s/" (. | urlize) | relURL }}">{{ . }}</a>{{ end }}</div>
       {{- end }}
     </header>
-
     {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
     {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
-
     {{- if (.Param "ShowToc") }}
     <aside class="toc a4-archive-toc">
       <details {{ if (.Param "TocOpen") }}open{{ end }}>
@@ -35,21 +43,30 @@
       </details>
     </aside>
     {{- end }}
-
-    <div class="post-content a4-archive-content">
+    <section class="a4-access-notice" data-a4-access-notice hidden role="status" aria-live="polite">
+      <span class="a4-access-eyebrow">ACCESS RESTRICTED / LEVEL {{ $requiredLevel }}</span>
+      <strong>当前身份无法阅览此记录</strong>
+      <p>本记录需要 LEVEL {{ $requiredLevel }} 或更高访问等级。请完成图书馆身份识别流程。</p>
+      <small>此限制属于前端展示机制，不构成对公开网页源文件的安全保护。</small>
+    </section>
+    {{- if gt $requiredLevel 0 }}
+    <noscript><p class="a4-noscript-notice">此记录需要启用 JavaScript 才能完成前端权限展示。该机制不构成真实保密措施。</p></noscript>
+    {{- end }}
+    <div class="post-content a4-archive-content" data-a4-protected-content {{ if gt $requiredLevel 0 }}hidden aria-hidden="true"{{ end }}>
       {{ .Content }}
     </div>
-
     <footer class="post-footer a4-archive-footer">
       {{- if .Params.tags }}
       <ul class="post-tags">
         {{- range .Params.tags }}
-        <li><a href="{{ "tags/" | relURL }}{{ . | urlize }}">{{ . }}</a></li>
+        <li><a href="{{ printf "tags/%s/" (. | urlize) | relURL }}">{{ . }}</a></li>
         {{- end }}
       </ul>
       {{- end }}
       {{- partial "post_nav_links.html" . }}
-      <a class="a4-back-to-index" href="{{ .CurrentSection.RelPermalink }}">返回{{ .CurrentSection.Title }}索引 ↗</a>
+      {{- with .CurrentSection }}
+      <a class="a4-back-to-index" href="{{ .RelPermalink }}">返回{{ .Title }}索引 ↗</a>
+      {{- end }}
     </footer>
   </article>
 </main>
