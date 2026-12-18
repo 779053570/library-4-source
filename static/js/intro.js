@@ -245,6 +245,10 @@ document.addEventListener('DOMContentLoaded', function() {
   const readerThreshold = 3;
   const specialTrigger = 3;
 
+  function notifyIdentityUpdated() {
+    window.dispatchEvent(new Event('a4:identity-updated'));
+  }
+
   function saveIdentity(user) {
     sessionStorage.setItem('user-greeting', user.greeting);
     sessionStorage.setItem('user-role', user.role);
@@ -252,6 +256,7 @@ document.addEventListener('DOMContentLoaded', function() {
       console.log('欧伯莉丝的凝视已降临，观测者权限已被改写。');
       sessionStorage.setItem('user-role', 'admin');
     }
+    notifyIdentityUpdated();
   }
 
   function handleCorrect(user) {
@@ -279,6 +284,7 @@ document.addEventListener('DOMContentLoaded', function() {
       printLines(errorLog, () => {
         sessionStorage.setItem('user-greeting', '欢迎你，读者。');
         sessionStorage.setItem('user-role', 'reader');
+        notifyIdentityUpdated();
         sessionStorage.setItem('intro-done', 'true');
         const homeContent = document.querySelector('.home-info p');
         if (homeContent) {
@@ -299,6 +305,7 @@ document.addEventListener('DOMContentLoaded', function() {
     ];
     sessionStorage.setItem('user-greeting', '欢迎您，O5-6先生。');
     sessionStorage.setItem('user-role', 'observer');
+    notifyIdentityUpdated();
     printLines(log, () => {
       sessionStorage.setItem('intro-done', 'true');
       const homeContent = document.querySelector('.home-info p');
