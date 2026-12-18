@@ -1,6 +1,6 @@
 // sessionStorage can be unavailable in private/restricted browser contexts.
 // Keep the intro flow usable for the current page session with an in-memory fallback.
-const a4Session = (() => {
+window.A4Session = window.A4Session || (() => {
   const memory = new Map();
   let storage = null;
   try { storage = window.sessionStorage; } catch (_) {}
@@ -24,6 +24,7 @@ const a4Session = (() => {
     }
   };
 })();
+const a4Session = window.A4Session;
 
 // 把欢迎语写进首页标题下面那一行，并记住它，供刷新后恢复
 function applyHomeGreeting(text) {
