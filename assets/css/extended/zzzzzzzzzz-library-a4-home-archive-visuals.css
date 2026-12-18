@@ -1,0 +1,442 @@
+/* VFTS 3521-G / homepage and archive visual refinement
+   Phase two: stronger institutional composition, better recent-record rhythm,
+   and a more deliberate archive cover sheet. Additive presentation only. */
+
+/* Homepage: give the opening panel a spatial identity without adding imagery. */
+.a4-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.a4-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -2.5rem;
+  right: -1.5rem;
+  width: min(58vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 62% 46%,
+      transparent 0 22%,
+      var(--a4-line) 22.15% 22.3%,
+      transparent 22.45% 36%,
+      var(--a4-line) 36.15% 36.3%,
+      transparent 36.45% 49%,
+      var(--a4-line) 49.15% 49.3%,
+      transparent 49.45%),
+    radial-gradient(circle at 62% 46%, var(--a4-accent-wash), transparent 59%);
+  opacity: .72;
+  pointer-events: none;
+}
+
+.a4-hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 1.8rem;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--a4-accent), var(--a4-line) 34%, transparent 88%);
+  opacity: .55;
+  pointer-events: none;
+}
+
+.a4-hero-copy {
+  max-width: 760px;
+}
+
+.a4-hero h1 {
+  max-width: 11ch;
+  text-wrap: balance;
+  text-shadow: 0 10px 42px color-mix(in srgb, var(--a4-canvas) 24%, transparent);
+}
+
+.a4-status-panel {
+  z-index: 1;
+  border-top: 2px solid var(--a4-accent);
+  box-shadow: 0 26px 72px rgba(0, 0, 0, .16), 0 1px 0 var(--a4-line) inset;
+}
+
+.a4-status-panel::after {
+  content: "ARCHIVE NODE / 04";
+  position: absolute;
+  right: 1.1rem;
+  bottom: .75rem;
+  color: var(--a4-dim);
+  font: .52rem/1.4 var(--a4-mono);
+  letter-spacing: .13em;
+  opacity: .8;
+  pointer-events: none;
+}
+
+.a4-status-foot {
+  padding-top: .55rem;
+  border-top: 1px solid var(--a4-line);
+}
+
+.a4-hero-index {
+  position: absolute;
+  right: 0;
+  bottom: 1.05rem;
+  z-index: 1;
+  padding-left: .65rem;
+  background: var(--a4-canvas);
+  letter-spacing: .18em;
+}
+
+/* The search band reads as a deliberate utility zone, not a detached form. */
+.a4-search-section {
+  position: relative;
+  background: linear-gradient(90deg, var(--a4-panel), color-mix(in srgb, var(--a4-panel) 28%, transparent) 72%, transparent);
+}
+
+.a4-search-section > div:first-child {
+  align-self: center;
+}
+
+.a4-search-form {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .08);
+}
+
+.a4-search-form button {
+  min-width: 5.4rem;
+  transition: background .18s ease, color .18s ease;
+}
+
+.a4-search-form button:hover {
+  background: var(--a4-accent-wash);
+  color: var(--a4-ink);
+}
+
+/* Recent records: separate title from its supporting metadata. */
+.a4-recent-list {
+  border-top: 1px solid var(--a4-line-strong);
+}
+
+.a4-recent-item {
+  display: grid;
+  grid-template-columns: 7.4rem minmax(0, 1fr) minmax(7.5rem, auto) 1.25rem;
+  grid-template-areas: "date title section arrow";
+  align-items: center;
+  gap: .7rem 1rem;
+  min-width: 0;
+  padding: 1rem .7rem;
+  border-bottom: 1px solid var(--a4-line);
+  text-decoration: none;
+}
+
+.a4-recent-date { grid-area: date; }
+.a4-recent-title {
+  grid-area: title;
+  min-width: 0;
+  color: var(--a4-ink);
+  font-family: var(--a4-serif);
+  font-size: .92rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.a4-recent-section {
+  grid-area: section;
+  justify-self: end;
+  color: var(--a4-dim);
+  font: .56rem/1.5 var(--a4-mono);
+  letter-spacing: .1em;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.a4-recent-arrow {
+  grid-area: arrow;
+  justify-self: end;
+  color: var(--a4-accent);
+  font: .9rem/1 var(--a4-mono);
+  transition: transform .18s ease, color .18s ease;
+}
+
+.a4-recent-item:hover .a4-recent-title {
+  color: var(--a4-accent-bright);
+}
+
+.a4-recent-item:hover .a4-recent-arrow {
+  color: var(--a4-accent-bright);
+  transform: translate(2px, -2px);
+}
+
+/* Archive detail: a structured cover sheet before the long-form record. */
+.a4-archive-page {
+  max-width: min(var(--a4-reading-width), 100%);
+}
+
+.a4-archive-header {
+  padding: clamp(1.15rem, 3vw, 2rem) clamp(0rem, 1.5vw, 1rem) 1.7rem;
+  background:
+    linear-gradient(135deg, var(--a4-panel) 0%, color-mix(in srgb, var(--a4-panel) 68%, transparent) 62%, transparent 100%);
+}
+
+.a4-archive-kicker {
+  justify-content: flex-start;
+  align-items: center;
+  gap: .55rem .8rem;
+}
+
+.a4-archive-kicker > span:first-child {
+  margin-right: auto;
+  color: var(--a4-muted);
+}
+
+.a4-archive-kicker-section,
+.a4-archive-level {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.65rem;
+  padding: .2rem .5rem;
+  border: 1px solid var(--a4-line-strong);
+  background: var(--a4-panel-raised);
+}
+
+.a4-archive-level {
+  color: var(--a4-accent-bright);
+  border-color: color-mix(in srgb, var(--a4-accent) 48%, var(--a4-line));
+}
+
+.a4-archive-header .post-title {
+  max-width: 17ch;
+  margin-top: 1.05rem;
+  font-size: clamp(2.15rem, 5.2vw, 3.8rem);
+  line-height: 1.32;
+  text-wrap: balance;
+}
+
+.a4-archive-header .post-description {
+  max-width: 62ch;
+  margin-top: 1rem;
+  padding-left: .9rem;
+  border-left: 2px solid var(--a4-accent);
+}
+
+.a4-archive-meta {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .85rem 0;
+  margin-top: 1.8rem;
+  padding: 1rem 0;
+}
+
+.a4-archive-meta > span {
+  min-height: 3.3rem;
+  padding: .1rem .85rem;
+  border-left: 1px solid var(--a4-line);
+}
+
+.a4-archive-meta > span:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.a4-archive-meta small {
+  font-size: .56rem;
+  letter-spacing: .12em;
+}
+
+.a4-archive-meta time,
+.a4-archive-meta strong,
+.a4-archive-meta > span {
+  font-variant-numeric: tabular-nums;
+}
+
+.a4-archive-taxonomy {
+  padding-top: .35rem;
+}
+
+.a4-archive-taxonomy + .a4-archive-taxonomy {
+  margin-top: .55rem;
+  padding-top: .8rem;
+  border-top: 1px solid var(--a4-line);
+}
+
+.a4-archive-content {
+  max-width: 72ch;
+  margin-inline: auto;
+  font-size: .97rem;
+  line-height: 2.08;
+  letter-spacing: .018em;
+}
+
+.a4-archive-content > h2:first-child,
+.a4-archive-content > h3:first-child {
+  margin-top: 0;
+}
+
+.a4-archive-content h2 {
+  margin-top: 3.8rem;
+  padding-bottom: .7rem;
+}
+
+.a4-archive-content h2 + p,
+.a4-archive-content h3 + p {
+  margin-top: .9rem;
+}
+
+.a4-archive-toc {
+  max-width: 72ch;
+  margin: 1.8rem auto 2.2rem;
+  border-left: 2px solid var(--a4-accent);
+}
+
+.a4-archive-toc summary {
+  font-family: var(--a4-mono);
+  font-size: .68rem;
+  letter-spacing: .1em;
+}
+
+.a4-archive-footer {
+  max-width: 72ch;
+  margin: 3rem auto 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--a4-line-strong);
+}
+
+/* Small screens: keep the record hierarchy, not the desktop geometry. */
+@media (max-width: 900px) {
+  .a4-hero::before {
+    right: -5rem;
+    width: min(76vw, 560px);
+    opacity: .5;
+  }
+
+  .a4-archive-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .a4-archive-meta > span:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .a4-hero::before {
+    top: -1rem;
+    right: -6rem;
+    width: min(105vw, 480px);
+    opacity: .42;
+  }
+
+  .a4-hero::after {
+    bottom: 1.25rem;
+  }
+
+  .a4-status-panel {
+    width: min(100%, 440px);
+  }
+
+  .a4-search-section {
+    background: linear-gradient(110deg, var(--a4-panel), transparent 92%);
+  }
+
+  .a4-recent-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title arrow"
+      "date section";
+    align-items: start;
+    gap: .38rem .7rem;
+    padding: .85rem .45rem;
+  }
+
+  .a4-recent-title {
+    font-size: .86rem;
+    line-height: 1.7;
+  }
+
+  .a4-recent-date {
+    font-size: .57rem;
+    align-self: center;
+  }
+
+  .a4-recent-section {
+    justify-self: end;
+    align-self: center;
+    font-size: .53rem;
+  }
+
+  .a4-archive-header {
+    padding-right: .25rem;
+    padding-left: .25rem;
+  }
+
+  .a4-archive-header .post-title {
+    max-width: 15ch;
+  }
+
+  .a4-archive-content {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 540px) {
+  .a4-hero-index {
+    bottom: .65rem;
+    font-size: .54rem;
+  }
+
+  .a4-status-panel {
+    padding: 1.25rem 1.1rem 1.2rem;
+  }
+
+  .a4-status-panel::after {
+    right: .8rem;
+    bottom: .55rem;
+    font-size: .46rem;
+  }
+
+  .a4-recent-item {
+    min-height: 0;
+  }
+
+  .a4-recent-title {
+    font-size: .82rem;
+  }
+
+  .a4-archive-kicker > span:first-child {
+    width: 100%;
+    margin-bottom: .15rem;
+  }
+
+  .a4-archive-header .post-title {
+    font-size: clamp(1.95rem, 9vw, 2.8rem);
+  }
+
+  .a4-archive-meta {
+    gap: .75rem 0;
+  }
+
+  .a4-archive-meta > span {
+    min-height: 2.8rem;
+    padding-right: .5rem;
+    padding-left: .65rem;
+  }
+
+  .a4-archive-meta > span:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .a4-archive-content {
+    font-size: .91rem;
+    line-height: 2;
+  }
+
+  .a4-archive-toc {
+    margin-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a4-recent-arrow,
+  .a4-search-form button {
+    transition: none;
+  }
+}
