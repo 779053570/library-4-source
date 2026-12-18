@@ -147,11 +147,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
   const brand = document.createElement('div');
   brand.id = 'intro-brand';
-  brand.innerHTML = '<span class="intro-brand-mark">A4</span><span class="intro-brand-copy"><strong>LIBRARY A4</strong><small>ARCHIVE DATABASE SYSTEM</small></span>';
+  brand.innerHTML = '<span class="intro-brand-mark">A4</span><span class="intro-brand-copy"><strong>LIBRARY A4</strong><small>档案公报 · ARCHIVE BULLETIN</small></span>';
 
   const instance = document.createElement('div');
   instance.id = 'intro-instance';
-  instance.textContent = 'NODE / 779053570.GITHUB.IO';
+  instance.textContent = '第 04 号　·　内部发行';
 
   masthead.append(brand, instance);
 
@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', function() {
   statusLed.id = 'intro-status-led';
   const statusText = document.createElement('span');
   statusText.id = 'intro-status-text';
-  statusText.textContent = 'INITIALIZING SYSTEM';
+  statusText.textContent = '正在整理馆藏目录';
   const statusPercent = document.createElement('span');
   statusPercent.id = 'intro-status-percent';
   statusPercent.textContent = '00%';
@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const footer = document.createElement('footer');
   footer.id = 'intro-footer';
   const footerNote = document.createElement('span');
-  footerNote.textContent = 'SECURE SESSION / ENCRYPTED LOCAL INPUT';
+  footerNote.textContent = 'LA4 内部刊物　·　档案访问登记';
   const speedButton = document.createElement('button');
   speedButton.id = 'intro-speed-toggle';
   speedButton.type = 'button';
@@ -209,15 +209,6 @@ document.addEventListener('DOMContentLoaded', function() {
       statusPercent.textContent = String(value).padStart(2, '0') + '%';
     }
   };
-
-  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    overlay.addEventListener('pointermove', (event) => {
-      const x = (event.clientX / Math.max(window.innerWidth, 1)) * 100;
-      const y = (event.clientY / Math.max(window.innerHeight, 1)) * 100;
-      overlay.style.setProperty('--intro-pointer-x', x + '%');
-      overlay.style.setProperty('--intro-pointer-y', y + '%');
-    }, { passive: true });
-  }
 
   const welcomeSequence = [
     '> 启动 Library-A4 数据库系统...',
@@ -333,7 +324,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function handleCorrect(user) {
-    setIntroStatus('IDENTITY VERIFIED / LOADING ARCHIVE', 100);
+    setIntroStatus('身份已核验　／　正在调阅档案', 100);
     saveIdentity(user);
     let log;
     if (user.greeting === '欢迎您，■■■■■_Lynn') {
@@ -352,12 +343,12 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function handleWrong(input) {
-    setIntroStatus('ACCESS DENIED / RETRY REQUIRED', 100);
+    setIntroStatus('访问未获确认　／　请重新输入', 100);
     terminal.textContent += `> ${input}\n> 错误。请注意标点符号。\n\n`;
     wrongAttempts.push(input);
     if (wrongAttempts.length >= readerThreshold) {
       printLines(errorLog, () => {
-        setIntroStatus('READER ACCESS / LIMITED', 100);
+        setIntroStatus('读者权限　／　限制访问', 100);
         sessionStorage.setItem('user-greeting', '欢迎你，读者。');
         sessionStorage.setItem('user-role', 'reader');
         sessionStorage.setItem('intro-done', 'true');
@@ -374,7 +365,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function handleSpecial() {
-    setIntroStatus('SPECIAL ACCESS / OVERRIDE ACCEPTED', 100);
+    setIntroStatus('特殊访问　／　覆写已接受', 100);
     const log = [
       '> 是的。那是一个美妙的郁金香之夜。尤其是纤细的腰肢与紧致的身材。她的双手铐在栏杆上，她的衣衫凌乱不堪，她的目光愤怒而惊慌，但她却毫无反抗能力。她的哀叹使人迷醉，她的嚎叫令人愉悦，她纤弱而又无助的样子将唤起所有人心中的阴暗与施虐欲。',
       '> 够了，请停下。欢迎您，O5-6先生。您的专属密匙不必完全输入，毕竟黑月也是会害羞的。',
@@ -397,7 +388,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function typeChar() {
       if (lineIndex >= lines.length) {
         if (lines === welcomeSequence) {
-          setIntroStatus('AUTHENTICATION REQUIRED', 100);
+          setIntroStatus('请核对身份　／　输入访问密钥', 100);
         }
         if (callback) callback();
         return;
