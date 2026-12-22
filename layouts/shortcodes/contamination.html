@@ -1,0 +1,15 @@
+{{- $label := .Get "label" | default "" -}}
+{{- $title := .Get "title" | default "" -}}
+<div class="la4-contamination">
+  {{- if or $label $title }}
+  <div class="la4-contamination__head">
+    {{- with $label }}
+    <span class="la4-contamination__tag">{{ partial "la4_inline.html" (dict "text" .) }}</span>
+    {{- end }}
+    {{- with $title }}
+    <div class="la4-contamination__title">{{ partial "la4_inline.html" (dict "text" .) }}</div>
+    {{- end }}
+  </div>
+  {{- end }}
+  <div class="la4-contamination__body">{{ partial "la4_block.html" (dict "html" .Inner) }}</div>
+</div>

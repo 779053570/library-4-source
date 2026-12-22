@@ -1,0 +1,48 @@
+{{- $raw := .line -}}
+{{- $time := "" -}}
+{{- $body := $raw -}}
+{{- $tms := findRE `^\[[0-9]{2}:[0-9]{2}:[0-9]{2}\]\s*` $raw 1 -}}
+{{- if $tms -}}
+  {{- $prefix := index $tms 0 -}}
+  {{- $time = strings.TrimSpace (strings.TrimSuffix "]" (strings.TrimPrefix "[" (strings.TrimSpace $prefix))) -}}
+  {{- $body = strings.TrimSpace (strings.TrimPrefix $prefix $raw) -}}
+{{- end -}}
+{{- $low := lower $body -}}
+{{- $kind := "out" -}}
+{{- $mark := "" -}}
+{{- $text := $body -}}
+{{- if hasPrefix $body "$ " -}}
+  {{- $kind = "cmd" -}}{{- $mark = "$" -}}{{- $text = strings.TrimSpace (strings.TrimPrefix "$ " $body) -}}
+{{- else if hasPrefix $body "! " -}}
+  {{- $kind = "warn" -}}{{- $mark = "!" -}}{{- $text = strings.TrimSpace (strings.TrimPrefix "! " $body) -}}
+{{- else if hasPrefix $body "+ " -}}
+  {{- $kind = "ok" -}}{{- $mark = "+" -}}{{- $text = strings.TrimSpace (strings.TrimPrefix "+ " $body) -}}
+{{- else if hasPrefix $body "# " -}}
+  {{- $kind = "comment" -}}{{- $mark = "#" -}}{{- $text = strings.TrimSpace (strings.TrimPrefix "# " $body) -}}
+{{- else if hasPrefix $body "@ " -}}
+  {{- $kind = "meta" -}}{{- $mark = "›" -}}{{- $text = strings.TrimSpace (strings.TrimPrefix "@ " $body) -}}
+{{- else if or (strings.Contains $body "警告") (strings.Contains $body "失败") (strings.Contains $body "中断") (strings.Contains $low "warning") (strings.Contains $low "failed") (strings.Contains $low "error") (strings.Contains $low "interrupted") -}}
+  {{- $kind = "warn" -}}{{- $mark = "!" -}}
+{{- else if or (strings.Contains $body "成功") (strings.Contains $low "success") (strings.Contains $low "established") (strings.Contains $low "ready") -}}
+  {{- $kind = "ok" -}}{{- $mark = "+" -}}
+{{- else -}}
+  {{- $km := findRE `^[^\s：:]{1,8}[：:]` $body 1 -}}
+  {{- if $km -}}{{- $kind = "meta" -}}{{- $mark = "›" -}}{{- end -}}
+{{- end -}}
+{{- $key := "" -}}
+{{- if eq $kind "meta" -}}
+  {{- $km := findRE `^[^\s：:]{1,8}[：:]` $text 1 -}}
+  {{- if not $km }}{{ $km = findRE `^[A-Za-z][^:]{0,30}:` $text 1 }}{{ end -}}
+  {{- $key = index $km 0 -}}
+{{- end -}}
+<div class="la4-runtime__line la4-runtime__line--{{ $kind }}{{ if $time }} la4-runtime__line--ts{{ end }}">
+  {{- with $time }}<span class="la4-runtime__time">[{{ . }}]</span>{{- end }}
+  <span class="la4-runtime__mark" aria-hidden="true">{{ $mark }}</span>
+  <span class="la4-runtime__text">
+  {{- if eq $kind "meta" -}}
+    <span class="la4-runtime__key">{{ $key }}</span>{{ if hasSuffix $key ":" }}&#32;{{ end }}{{ partial "la4_inline.html" (dict "text" (strings.TrimPrefix $key $text)) }}
+  {{- else -}}
+    {{ partial "la4_inline.html" (dict "text" $text) }}
+  {{- end -}}
+  </span>
+</div>

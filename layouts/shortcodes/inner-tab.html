@@ -1,0 +1,31 @@
+{{- $label := .Get "label" | default "内页" -}}
+{{- $answer := .Get "answer" | default "" -}}
+{{- $to := .Get "to" | default "" -}}
+{{- $href := .Get "href" | default "" -}}
+{{- if and $to $href }}{{ errorf "inner-tab: provide either to or href, not both" }}{{ end -}}
+{{- $url := $href -}}
+{{- if $to -}}
+  {{- $page := site.GetPage $to -}}
+  {{- if not $page }}{{ errorf "inner-tab: page not found: %s" $to }}{{ end -}}
+  {{- $url = $page.RelPermalink -}}
+{{- end -}}
+{{- if not $url }}{{ errorf "inner-tab: missing to/href" }}{{ end -}}
+{{- $body := "" -}}
+{{- if .Inner }}{{ $body = .Inner | markdownify }}{{ end -}}
+<details class="la4-mail-gate" data-answer="{{ $answer }}" data-href="{{ $url }}">
+  <summary class="la4-mail-gate__tab">{{ $label }}</summary>
+  <div class="la4-mail-gate__panel">
+    {{- with $body }}
+    <div class="la4-mail-gate__body">{{ . }}</div>
+    {{- end }}
+    <label class="la4-mail-gate__field">
+      <span class="la4-mail-gate__label">回复</span>
+      <input class="la4-mail-gate__input" type="text" autocomplete="off" spellcheck="false" placeholder="……" aria-label="回复内容">
+    </label>
+    <div class="la4-mail-gate__actions">
+      <button type="button" class="la4-mail-gate__submit">发送</button>
+    </div>
+    <p class="la4-mail-gate__msg" role="status" aria-live="polite"></p>
+  </div>
+</details>
+<script src="{{ "js/inner-tab.js" | relURL }}" defer></script>

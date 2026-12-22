@@ -1,0 +1,1196 @@
+/* ============================================================
+   LA4 组件短代码（本地测试版）
+   inoculation / contamination / decay / memo / quote / impact
+   transcript / hidden-entry
+
+   版式按参考图对齐；颜色走 --la4-* 语义变量，深/浅色共用结构。
+   原有 shortcode、custom.css、typer.css 均未改动。
+   ============================================================ */
+:root {
+  --la4-cf-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --la4-cf-quote-fg: #b3b3b3;
+  --la4-cf-box-bg: #161616;
+  --la4-cf-box-border: #4a4a4a;
+  --la4-cf-rule: #555555;
+  --la4-cf-nested-bg: #0d0d0d;
+  --la4-cf-nested-border: #3d3d3d;
+  --la4-cf-warn-strong: #e6b4b4;
+  --la4-cf-warn-title: #e07a7a;
+  --la4-cf-ok-strong: #b9d8c2;
+}
+
+:root[data-theme="light"] {
+  --la4-cf-quote-fg: #555555;
+  --la4-cf-box-bg: #f6f6f4;
+  --la4-cf-box-border: #9a9a9a;
+  --la4-cf-rule: #8a8a8a;
+  --la4-cf-nested-bg: #ffffff;
+  --la4-cf-nested-border: #b9b7b0;
+  --la4-cf-warn-strong: #a33030;
+  --la4-cf-warn-title: #a52a2a;
+  --la4-cf-ok-strong: #2c6a3c;
+}
+
+/* ---------- 通用：涂黑 ---------- */
+.post-content .la4-redact {
+  color: transparent !important;
+  background: var(--la4-heading);
+  border-radius: 1px;
+  padding: 0 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-shadow: none;
+}
+
+/* ============================================================
+   inoculation —— 居中提醒 → 状态 → 引文框 → 状态
+   ============================================================ */
+.post-content .la4-inoculation {
+  margin: 2.6rem 0 3rem;
+  text-align: center;
+}
+
+.post-content .la4-inoculation__label {
+  margin: 0 0 0.8rem;
+  text-align: center;
+  font-size: 0.68rem;
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--la4-muted);
+}
+
+.post-content .la4-inoculation__title {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--la4-title);
+}
+
+.post-content .la4-inoculation__lead {
+  max-width: 38em;
+  margin: 0 auto 0.65rem;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--la4-fg);
+}
+
+.post-content .la4-inoculation__prompt {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--la4-fg);
+}
+
+.post-content .la4-status {
+  display: block;
+  margin: 1rem 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+}
+
+.post-content .la4-status::before {
+  display: none;
+}
+
+.post-content .la4-status--start {
+  color: var(--la4-cf-warn-strong);
+}
+
+.post-content .la4-status--ok {
+  color: var(--la4-cf-ok-strong);
+}
+
+.post-content .la4-inoculation__quote {
+  margin: 1.3rem 0;
+  padding: 1.5rem 1.8rem;
+  background: var(--la4-cf-box-bg);
+  border: 1px solid var(--la4-cf-box-border);
+  text-align: center;
+  font-family: var(--la4-cf-serif);
+  font-size: 0.98rem;
+  line-height: 1.95;
+  color: var(--la4-cf-quote-fg);
+}
+
+.post-content .la4-inoculation__quote p {
+  margin: 0 0 1em;
+}
+
+.post-content .la4-inoculation__quote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   contamination + decay —— 带框文本 + 重复失真
+   ============================================================ */
+.post-content .la4-contamination {
+  margin: 2.6rem 0;
+  padding: 1.5rem 1.9rem 1.7rem;
+  background: var(--la4-cf-box-bg);
+  border: 1px solid var(--la4-cf-box-border);
+}
+
+.post-content .la4-contamination__head {
+  margin-bottom: 1.1rem;
+  padding: 0;
+  border: 0;
+}
+
+.post-content .la4-contamination__tag {
+  display: block;
+  margin: 0 0 0.5rem;
+  text-align: center;
+  font-size: 0.68rem;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--la4-muted);
+}
+
+.post-content .la4-contamination__title {
+  margin: 0;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--la4-title);
+}
+
+.post-content .la4-contamination__body p {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: var(--la4-fg);
+}
+
+.post-content .la4-contamination__body > :last-child {
+  margin-bottom: 0;
+}
+
+.post-content .la4-decay {
+  margin: 0.9rem 0 0.2rem;
+  overflow: hidden;
+}
+
+.post-content .la4-decay__line {
+  margin: 0 0 0.45rem;
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: var(--la4-fg);
+  letter-spacing: calc(var(--la4-decay-i, 0) * 0.055em);
+  word-spacing: calc(var(--la4-decay-i, 0) * 0.4em);
+  transform: translateX(calc(var(--la4-decay-i, 0) * 0.3em));
+  opacity: calc(1 - var(--la4-decay-i, 0) * 0.06);
+}
+
+.post-content .la4-decay__line:last-child {
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   memo —— 带框通告 + 右下署名
+   ============================================================ */
+.post-content .la4-memo {
+  margin: 2.6rem 0;
+  padding: 1.6rem 1.9rem 1.4rem;
+  background: var(--la4-cf-box-bg);
+  border: 1px solid var(--la4-cf-box-border);
+}
+
+.post-content .la4-memo__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.68rem;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  color: var(--la4-muted);
+}
+
+.post-content .la4-memo__label {
+  color: var(--la4-accent);
+}
+
+.post-content .la4-memo__date {
+  flex: none;
+}
+
+.post-content .la4-memo__title {
+  margin: 0 0 1.15rem;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--la4-title);
+}
+
+.post-content .la4-memo__body p {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: var(--la4-fg);
+}
+
+.post-content .la4-memo__body ul,
+.post-content .la4-memo__body ol {
+  margin: 0.35rem 0 1rem 1.35rem;
+  padding: 0;
+}
+
+.post-content .la4-memo__body li {
+  margin: 0.22rem 0;
+  line-height: 1.85;
+}
+
+.post-content .la4-memo__body > :last-child {
+  margin-bottom: 0;
+}
+
+.post-content .la4-memo__sign {
+  margin-top: 1.5rem;
+  text-align: right;
+  line-height: 1.7;
+}
+
+.post-content .la4-memo__sign-name {
+  display: block;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--la4-fg);
+}
+
+.post-content .la4-memo__sign-role {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--la4-fg);
+}
+
+/* ============================================================
+   quote / impact —— 引文与重音演出
+   ============================================================ */
+.post-content .la4-quote {
+  margin: 2.4rem 0;
+  padding: 0;
+  border: 0;
+}
+
+.post-content .la4-quote blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--la4-cf-serif);
+  font-size: 1.12rem;
+  font-weight: 400;
+  line-height: 2;
+  color: var(--la4-cf-quote-fg);
+}
+
+.post-content .la4-quote blockquote p {
+  margin: 0 0 0.9em;
+}
+
+.post-content .la4-quote blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.post-content .la4-quote figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: var(--la4-muted);
+}
+
+.post-content .la4-impact {
+  margin: clamp(4rem, 10vw, 7rem) 0;
+  text-align: center;
+}
+
+.post-content .la4-impact__text {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-indent: 0.08em;
+  color: var(--la4-title);
+}
+
+.post-content .la4-impact__caption {
+  max-width: 34em;
+  margin: 1rem auto 0;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--la4-fg);
+}
+
+.post-content .la4-impact__caption p {
+  margin: 0;
+}
+
+/* ============================================================
+   transcript —— 记录头 + 说话人对白
+   ============================================================ */
+.post-content .la4-transcript {
+  margin: 2.6rem 0;
+  padding: 1.1rem 1.5rem 1.4rem;
+  background: var(--la4-cf-box-bg);
+  border: 1px solid var(--la4-cf-box-border);
+}
+
+.post-content .la4-transcript__head {
+  padding: 0;
+}
+
+.post-content .la4-transcript__label {
+  margin: 0 0 0.5rem;
+  font-size: 0.68rem;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--la4-muted);
+}
+
+.post-content .la4-transcript__fields {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+
+.post-content .la4-tx-field {
+  display: block;
+  margin: 0;
+}
+
+.post-content .la4-tx-key {
+  font-weight: 700;
+  color: var(--la4-fg);
+}
+
+.post-content .la4-tx-val {
+  color: var(--la4-fg);
+}
+
+.post-content .la4-transcript__rule {
+  margin: 0.65rem 0 1.05rem;
+  border: 0;
+  border-top: 1px solid var(--la4-cf-rule);
+}
+
+.post-content .la4-transcript__body {
+  padding: 0;
+}
+
+.post-content .la4-transcript__line {
+  margin: 0 0 1.05rem;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: var(--la4-fg);
+}
+
+.post-content .la4-transcript__line:last-child {
+  margin-bottom: 0;
+}
+
+.post-content .la4-transcript__line--speaker {
+  display: block;
+}
+
+.post-content .la4-speaker {
+  display: inline;
+  color: inherit;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: normal;
+}
+
+.post-content .la4-speech {
+  display: inline;
+}
+
+.post-content .la4-transcript__line--playback {
+  text-align: center;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  letter-spacing: 0;
+  color: var(--la4-fg);
+}
+
+.post-content .la4-transcript__line--stage {
+  margin: -0.2rem 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: var(--la4-muted);
+}
+
+.post-content .la4-transcript__line--signal {
+  margin: -0.35rem 0 0.95rem;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  color: var(--la4-muted);
+}
+
+/* ============================================================
+   嵌套音频：外部音频包住录像机回放
+   ============================================================ */
+.post-content .la4-audio-frame {
+  margin: 2.6rem 0;
+  padding: 1.1rem 1.5rem 1.4rem;
+  background: var(--la4-cf-box-bg);
+  border: 1px solid var(--la4-cf-box-border);
+}
+
+.post-content .la4-audio-frame > .la4-transcript {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.post-content .la4-audio-frame > .la4-transcript--inner {
+  margin: 1.2rem 0 1.2rem 1.15rem;
+  padding: 0.95rem 1.1rem 1.15rem;
+  background: var(--la4-cf-nested-bg);
+  border: 1px solid var(--la4-cf-nested-border);
+  border-left: 2px solid var(--la4-cf-rule);
+}
+
+.post-content .la4-audio-frame > .la4-transcript--inner + .la4-transcript--inner {
+  margin-top: 1rem;
+}
+
+/* ============================================================
+   runtime —— 仿代码运行层 / 终端日志
+   ============================================================ */
+.post-content .la4-runtime {
+  margin: 2.4rem 0;
+  overflow: hidden;
+  background: #060606;
+  border: 1px solid #2f2f2f;
+  color: #d4d4d4;
+  font-family: "Courier New", "Source Code Pro", "Noto Sans SC", monospace;
+  font-size: 0.84rem;
+  line-height: 1.75;
+}
+
+.post-content .la4-runtime__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.85rem;
+  background: #0c0c0c;
+  border-bottom: 1px solid #262626;
+  color: #8a8a8a;
+  font-size: 0.68rem;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.post-content .la4-runtime__bar-mark {
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--la4-accent);
+}
+
+.post-content .la4-runtime__label {
+  min-width: 0;
+}
+
+.post-content .la4-runtime__body {
+  padding: 0.85rem 1rem 0.95rem;
+}
+
+.post-content .la4-runtime__line {
+  display: grid;
+  grid-template-columns: 1.15em minmax(0, 1fr);
+  column-gap: 0.45em;
+  margin: 0;
+  padding: 0.06rem 0;
+}
+
+.post-content .la4-runtime__mark {
+  color: #5f5f5f;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.post-content .la4-runtime__line--ts {
+  grid-template-columns: auto 1.15em minmax(0, 1fr);
+  column-gap: 0.5em;
+}
+
+.post-content .la4-runtime__time {
+  color: #6f6f6f;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.post-content .la4-runtime__panel {
+  margin: 0.55rem 0 0.8rem 1.6rem;
+  padding: 0.65rem 0.9rem 0.7rem;
+  background: #0c0c0c;
+  border: 1px solid #2b2b2b;
+}
+
+.post-content .la4-runtime__panel-line {
+  margin: 0;
+  color: #bdbdbd;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+
+.post-content .la4-runtime__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.post-content .la4-runtime__line--warn,
+.post-content .la4-runtime__line--warn .la4-runtime__mark {
+  color: #d9a7a7;
+}
+
+.post-content .la4-runtime__line--warn .la4-runtime__key {
+  color: #e6b4b4;
+}
+
+.post-content .la4-runtime__line--ok,
+.post-content .la4-runtime__line--ok .la4-runtime__mark {
+  color: #b9d8c2;
+}
+
+.post-content .la4-runtime__line--ok .la4-runtime__key {
+  color: #b9d8c2;
+}
+
+.post-content .la4-runtime__line--cmd .la4-runtime__mark {
+  color: #c8b37e;
+}
+
+.post-content .la4-runtime__line--cmd .la4-runtime__text {
+  color: #eeeeee;
+}
+
+.post-content .la4-runtime__line--comment {
+  color: #6f6f6f;
+}
+
+.post-content .la4-runtime__line--meta .la4-runtime__mark {
+  color: #777777;
+}
+
+.post-content .la4-runtime__key {
+  color: #f0f0f0;
+  font-weight: 700;
+}
+
+.post-content .la4-runtime__gap {
+  height: 0.55rem;
+}
+
+.post-content .la4-runtime .la4-redact {
+  background: #d4d4d4;
+}
+
+.post-content .la4-runtime__cursor {
+  display: inline-block;
+  width: 0.52em;
+  height: 1.05em;
+  margin-left: 0.35em;
+  background: var(--la4-accent);
+  vertical-align: -0.18em;
+  animation: la4-runtime-blink 1.1s step-end infinite;
+}
+
+@keyframes la4-runtime-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-content .la4-runtime__cursor {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* ============================================================
+   hidden-entry —— 悬停时细线自下而上扫过，经过处即时反色
+   ============================================================ */
+.post-content a.la4-hidden-entry {
+  position: relative;
+  display: inline-block;
+  color: var(--la4-fg);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--la4-faint);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  border-bottom: 0;
+  transition: none;
+}
+
+.post-content a.la4-hidden-entry::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #fff;
+  mix-blend-mode: difference;
+  -webkit-clip-path: inset(100% 0 0 0);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 420ms cubic-bezier(.2, .7, .2, 1);
+  pointer-events: none;
+}
+
+.post-content a.la4-hidden-entry::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 2;
+  height: 1px;
+  background: var(--la4-accent-strong);
+  opacity: 0;
+  transition: top 420ms cubic-bezier(.2, .7, .2, 1), opacity 100ms linear;
+  pointer-events: none;
+}
+
+.post-content a.la4-hidden-entry:hover,
+.post-content a.la4-hidden-entry:focus-visible {
+  color: var(--la4-fg);
+  text-decoration-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.post-content a.la4-hidden-entry:hover::before,
+.post-content a.la4-hidden-entry:focus-visible::before {
+  -webkit-clip-path: inset(0 0 0 0);
+  clip-path: inset(0 0 0 0);
+}
+
+.post-content a.la4-hidden-entry:hover::after,
+.post-content a.la4-hidden-entry:focus-visible::after {
+  top: 0;
+  opacity: 1;
+}
+
+.post-content a.la4-hidden-entry:focus-visible {
+  outline: 1px solid var(--la4-accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-content a.la4-hidden-entry::before,
+  .post-content a.la4-hidden-entry::after {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   小屏收敛
+   ============================================================ */
+@media (max-width: 600px) {
+  .post-content .la4-inoculation__title,
+  .post-content .la4-contamination__title,
+  .post-content .la4-memo__title {
+    font-size: 1.2rem;
+  }
+
+  .post-content .la4-inoculation__quote,
+  .post-content .la4-contamination,
+  .post-content .la4-memo {
+    padding: 1rem 1.05rem 1.1rem;
+  }
+
+  .post-content .la4-transcript {
+    padding: 0.95rem 1rem 1.1rem;
+  }
+
+  .post-content .la4-audio-frame {
+    padding: 0.95rem 1rem 1.1rem;
+  }
+
+  .post-content .la4-audio-frame > .la4-transcript--inner {
+    margin-left: 0.5rem;
+    padding: 0.85rem 0.8rem 1rem;
+  }
+
+  .post-content .la4-impact__text {
+    font-size: 1.5rem;
+  }
+}
+
+/* 对话与舞台说明中的括号统一斜体 */
+.post-content .la4-transcript__line em {
+  font-style: italic;
+}
+
+
+/* ============================================================
+   warning-box —— 单独加框的警告
+   ============================================================ */
+.post-content .notice-clean.la4-warning-box {
+  margin: 2.2rem 0;
+  padding: 1.5rem 1.5rem 1.55rem;
+  background: var(--la4-cf-box-bg);
+  border: 1px solid var(--la4-cf-box-border);
+}
+
+.post-content .la4-warning-box .notice-title {
+  color: var(--la4-cf-warn-title);
+}
+
+.post-content .la4-warning-box .notice-body {
+  color: var(--la4-title);
+}
+
+/* 无标题/内部标题页 */
+.post-single > .post-title.la4-internal-title {
+  margin: 0 0 1.6rem;
+}
+
+
+/* ============================================================
+   diary —— 日记节选
+   ============================================================ */
+.post-content .la4-diary {
+  margin: 2.4rem 0;
+  padding: 1.1rem 1.4rem 1.2rem;
+  background: var(--la4-cf-box-bg);
+  border: 1px solid var(--la4-cf-box-border);
+}
+
+.post-content .la4-diary__body p {
+  margin: 0 0 0.95rem;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: var(--la4-fg);
+}
+
+.post-content .la4-diary .la4-diary__title {
+  text-align: center;
+}
+
+.post-content .la4-diary__body > :last-child {
+  margin-bottom: 0;
+}
+
+
+/* ============================================================
+   small-text —— 小字/异字体文本块
+   ============================================================ */
+.post-content .la4-small-text {
+  margin: 0 0 0.95rem;
+  font-family: var(--la4-cf-serif);
+  font-size: 0.82rem;
+  line-height: 1.9;
+  color: var(--la4-muted);
+}
+
+.post-content .la4-small-text p,
+.post-content .la4-diary__body .la4-small-text p {
+  margin: 0 0 0.95rem;
+  font-family: var(--la4-cf-serif);
+  font-size: 0.82rem;
+  line-height: 1.9;
+  color: var(--la4-muted);
+}
+
+.post-content .la4-small-text > :last-child,
+.post-content .la4-diary__body .la4-small-text > :last-child {
+  margin-bottom: 0;
+}
+
+
+/* ============================================================
+   empty-block —— 可见的空内容块
+   ============================================================ */
+.post-content .la4-empty-block {
+  margin: 1.5rem 0;
+  background: var(--la4-cf-box-bg);
+  border: 1px solid var(--la4-cf-box-border);
+}
+
+
+/* ============================================================
+   answer-sheet —— 答题卡
+   ============================================================ */
+.post-content .la4-answer-sheet {
+  position: relative;
+  margin: 2.8rem 0;
+  padding: 1.7rem 1.9rem 1.6rem;
+  background: #f2eee3;
+  color: #1c1a17;
+  border: 1px solid #26241f;
+  font-family: var(--la4-cf-serif);
+  font-size: 0.92rem;
+  line-height: 1.9;
+}
+
+.post-content .la4-answer-sheet::before,
+.post-content .la4-answer-sheet::after {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  background: #1c1a17;
+}
+
+.post-content .la4-answer-sheet::before { left: 0.6rem; }
+.post-content .la4-answer-sheet::after { right: 0.6rem; }
+
+.post-content .la4-answer-sheet p {
+  margin: 0 0 0.85rem;
+  color: #1c1a17;
+  text-align: left;
+}
+
+.post-content .la4-answer-sheet .la4-answer-sheet__note {
+  margin: 0 0 1.4rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid #1c1a17;
+  font-size: 0.84rem;
+  line-height: 1.85;
+  font-style: italic;
+  color: #3a3631;
+}
+
+.post-content .la4-answer-sheet h3 {
+  margin: 1.7rem 0 0.8rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid #1c1a17;
+  font-family: var(--la4-cf-serif);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: #1c1a17;
+}
+
+.post-content .la4-answer-sheet blockquote {
+  margin: 0.8rem 0 1.3rem;
+  padding: 0.75rem 1rem;
+  background: #e7e3d8;
+  border: 1px solid #b8b2a4;
+  border-left: 3px solid #1c1a17;
+  color: #1c1a17;
+  font-size: 0.88rem;
+  line-height: 1.9;
+}
+
+.post-content .la4-answer-sheet blockquote p {
+  margin: 0 0 0.55rem;
+  color: #1c1a17;
+}
+
+.post-content .la4-answer-sheet blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.post-content .la4-answer-sheet ol {
+  margin: 0.5rem 0 1.2rem;
+  padding-left: 2.1rem;
+}
+
+.post-content .la4-answer-sheet li {
+  margin: 0;
+  padding: 0 0 1.9rem;
+  border-bottom: 1px solid rgba(28, 26, 23, 0.22);
+  color: #1c1a17;
+  line-height: 1.85;
+}
+
+.post-content .la4-answer-sheet li::marker {
+  font-weight: 700;
+  color: #1c1a17;
+}
+
+.post-content .la4-answer-sheet ol:last-of-type li:last-child {
+  padding-bottom: 4.6rem;
+}
+
+@media (max-width: 600px) {
+  .post-content .la4-answer-sheet {
+    padding: 1.2rem 1rem 1.2rem;
+    font-size: 0.88rem;
+  }
+
+  .post-content .la4-answer-sheet ol {
+    padding-left: 1.55rem;
+  }
+
+  .post-content .la4-answer-sheet li {
+    padding-bottom: 1.6rem;
+  }
+}
+
+
+/* ============================================================
+   quiet-speech —— 语言描写淡色小字
+   ============================================================ */
+.post-content .la4-speech-soft {
+  color: var(--la4-muted);
+  font-size: 0.85rem;
+}
+
+
+/* ============================================================
+   center —— 居中段落
+   ============================================================ */
+.post-content .la4-center {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.post-content .la4-center p {
+  text-align: center;
+}
+
+
+/* 非对话行居中 */
+.post-content .la4-transcript--stage-center .la4-transcript__line--stage,
+.post-content .la4-transcript--stage-center .la4-transcript__line--signal {
+  text-align: center;
+}
+
+
+/* 警告：低干扰配色 */
+.post-content .la4-warning-box--calm .notice-title {
+  color: var(--la4-info-head);
+}
+
+.post-content .la4-warning-box--calm .notice-body {
+  color: var(--la4-fg);
+}
+
+/* 逐渐变大的字（仅用于句内递增） */
+.post-content .la4-grow-1 { font-size: 1em; }
+.post-content .la4-grow-2 { font-size: 1.15em; }
+.post-content .la4-grow-3 { font-size: 1.32em; }
+
+
+/* 逐级回色的文本 */
+.post-content .la4-fade-1 { opacity: 0.35; }
+.post-content .la4-fade-2 { opacity: 0.55; }
+.post-content .la4-fade-3 { opacity: 0.75; }
+
+
+/* 内容配图 */
+.post-content .la4-image {
+  margin: 2.6rem 0 0;
+  padding: 0;
+}
+
+.post-content .la4-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+
+
+/* 章节标题 */
+.post-content .la4-chapter-title {
+  margin: 3.2rem 0 2rem;
+  padding: 0;
+  border: 0;
+  text-align: center;
+  font-family: var(--la4-cf-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--la4-title);
+}
+
+
+/* small-text 斜体变体 */
+.post-content .la4-small-text--italic,
+.post-content .la4-small-text--italic p {
+  font-style: italic;
+}
+
+
+/* ============================================================
+   inner-tab —— 末尾可展开的邮件式内页标签
+   ============================================================ */
+.post-content .la4-mail-gate {
+  margin: 2.8rem 0 0;
+}
+
+.post-content .la4-mail-gate__tab {
+  display: table;
+  margin: 0 auto;
+  padding: 0.52rem 1rem;
+  border: 1px solid var(--la4-info-border);
+  background: var(--la4-cf-box-bg);
+  color: var(--la4-info-head);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  letter-spacing: 0.05em;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.post-content .la4-mail-gate__tab::-webkit-details-marker {
+  display: none;
+}
+
+.post-content .la4-mail-gate__tab::before {
+  content: "";
+  display: inline-block;
+  width: 0.36rem;
+  height: 0.36rem;
+  margin-right: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.08em;
+}
+
+.post-content .la4-mail-gate__tab::after {
+  content: "+";
+  margin-left: 0.55rem;
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
+.post-content .la4-mail-gate[open] .la4-mail-gate__tab::after {
+  content: "−";
+}
+
+.post-content .la4-mail-gate__tab:hover,
+.post-content .la4-mail-gate__tab:focus-visible {
+  border-color: var(--la4-info-head);
+}
+
+.post-content .la4-mail-gate__panel {
+  max-width: 34rem;
+  margin: 0.9rem auto 0;
+  padding: 1.1rem 1.2rem 1rem;
+  background: var(--la4-cf-box-bg);
+  border: 1px solid var(--la4-border-soft);
+}
+
+.post-content .la4-mail-gate__field {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.post-content .la4-mail-gate__label {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  color: var(--la4-info-head);
+}
+
+.post-content .la4-mail-gate__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--la4-border-soft);
+  background: var(--la4-input-bg);
+  color: var(--la4-fg);
+  font: inherit;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  outline: none;
+}
+
+.post-content .la4-mail-gate__input:focus {
+  border-color: var(--la4-info-fg);
+}
+
+.post-content .la4-mail-gate__input:disabled {
+  opacity: 0.55;
+}
+
+.post-content .la4-mail-gate__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+}
+
+.post-content .la4-mail-gate__submit {
+  padding: 0.42rem 0.9rem;
+  border: 1px solid var(--la4-info-border);
+  background: transparent;
+  color: var(--la4-info-head);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.post-content .la4-mail-gate__submit:hover,
+.post-content .la4-mail-gate__submit:focus-visible {
+  border-color: var(--la4-info-head);
+}
+
+.post-content .la4-mail-gate__submit:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.post-content .la4-mail-gate__msg {
+  min-height: 1.3em;
+  margin: 0.55rem 0 0;
+  color: var(--la4-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .post-content .la4-mail-gate__panel {
+    padding: 0.95rem 1rem 0.9rem;
+  }
+
+  .post-content .la4-mail-gate__field {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+}
+
+
+.post-content .la4-mail-gate__body {
+  margin: 0 0 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--la4-border-soft);
+  color: var(--la4-fg);
+  font-size: 0.86rem;
+  line-height: 1.8;
+}
+
+.post-content .la4-mail-gate__body p {
+  margin: 0 0 0.65rem;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.post-content .la4-mail-gate__body p:last-child {
+  margin-bottom: 0;
+}

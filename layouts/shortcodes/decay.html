@@ -1,0 +1,9 @@
+{{- $repeat := .Get "repeat" | default 4 | int -}}
+{{- if lt $repeat 1 }}{{ $repeat = 1 }}{{ end -}}
+{{- if gt $repeat 8 }}{{ $repeat = 8 }}{{ end -}}
+{{- $html := partial "la4_inline.html" (dict "text" (strings.TrimSpace .Inner)) -}}
+<div class="la4-decay" role="group" aria-label="重复失真文本">
+  {{- range $i := seq 0 (sub $repeat 1) }}
+  <p class="la4-decay__line" style="--la4-decay-i: {{ $i }};"{{ if gt $i 0 }} aria-hidden="true"{{ end }}>{{ $html }}</p>
+  {{- end }}
+</div>

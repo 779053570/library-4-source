@@ -1,0 +1,11 @@
+{{- $to := .Get "to" | default "" -}}
+{{- $href := .Get "href" | default "" -}}
+{{- if and $to $href }}{{ errorf "hidden-entry: provide either to or href, not both" }}{{ end -}}
+{{- $url := $href -}}
+{{- if $to -}}
+  {{- $page := site.GetPage $to -}}
+  {{- if not $page }}{{ errorf "hidden-entry: page not found: %s" $to }}{{ end -}}
+  {{- $url = $page.RelPermalink -}}
+{{- end -}}
+{{- if not $url }}{{ errorf "hidden-entry: missing to/href" }}{{ end -}}
+<a class="la4-hidden-entry" href="{{ $url }}">{{ partial "la4_inline.html" (dict "text" (strings.TrimSpace .Inner)) }}</a>

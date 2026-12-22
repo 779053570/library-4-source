@@ -1,0 +1,31 @@
+{{- $label := .Get "label" | default "" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $lead := .Get "lead" | default "" -}}
+{{- $prompt := .Get "prompt" | default "" -}}
+{{- $begin := .Get "begin" | default "" -}}
+{{- $end := .Get "end" | default "" -}}
+<div class="la4-inoculation">
+  {{- with $label }}
+  <div class="la4-inoculation__label">{{ partial "la4_inline.html" (dict "text" .) }}</div>
+  {{- end }}
+  {{- with $title }}
+  <div class="la4-inoculation__title">{{ partial "la4_inline.html" (dict "text" .) }}</div>
+  {{- end }}
+  {{- with $lead }}
+  <div class="la4-inoculation__lead">{{ partial "la4_inline.html" (dict "text" .) }}</div>
+  {{- end }}
+  {{- with $prompt }}
+  <div class="la4-inoculation__prompt">{{ partial "la4_inline.html" (dict "text" .) }}</div>
+  {{- end }}
+  {{- with $begin }}
+  <div class="la4-status la4-status--start" role="status">{{ partial "la4_inline.html" (dict "text" .) }}</div>
+  {{- end }}
+  {{- if strings.TrimSpace .Inner }}
+  <div class="la4-inoculation__quote">
+    {{ partial "la4_block.html" (dict "html" .Inner) }}
+  </div>
+  {{- end }}
+  {{- with $end }}
+  <div class="la4-status la4-status--ok" role="status">{{ partial "la4_inline.html" (dict "text" .) }}</div>
+  {{- end }}
+</div>

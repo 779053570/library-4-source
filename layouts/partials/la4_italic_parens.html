@@ -1,0 +1,4 @@
+{{- $html := .html -}}
+{{- $html = replaceRE `（[^（）]*）` `<em>${0}</em>` $html -}}
+{{- $html = replaceRE `\([^()]*\)` `<em>${0}</em>` $html -}}
+{{- return (safeHTML $html) -}}

@@ -1,0 +1,7 @@
+{{- $cite := .Get "cite" | default "" -}}
+<figure class="la4-quote">
+  <blockquote>{{ partial "la4_block.html" (dict "html" .Inner) }}</blockquote>
+  {{- with $cite }}
+  <figcaption>— {{ partial "la4_inline.html" (dict "text" .) }}</figcaption>
+  {{- end }}
+</figure>

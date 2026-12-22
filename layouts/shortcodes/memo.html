@@ -1,0 +1,23 @@
+{{- $label := .Get "label" | default "" -}}
+{{- $date := .Get "date" | default "" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $sign := .Get "sign" | default "" -}}
+{{- $role := .Get "role" | default "" -}}
+<div class="la4-memo">
+  {{- if or $label $date }}
+  <div class="la4-memo__top">
+    <span class="la4-memo__label">{{ with $label }}{{ partial "la4_inline.html" (dict "text" .) }}{{ end }}</span>
+    {{- with $date }}<span class="la4-memo__date">{{ partial "la4_inline.html" (dict "text" .) }}</span>{{- end }}
+  </div>
+  {{- end }}
+  {{- with $title }}
+  <div class="la4-memo__title">{{ partial "la4_inline.html" (dict "text" .) }}</div>
+  {{- end }}
+  <div class="la4-memo__body">{{ partial "la4_block.html" (dict "html" .Inner) }}</div>
+  {{- if or $sign $role }}
+  <div class="la4-memo__sign">
+    {{- with $sign }}<span class="la4-memo__sign-name">{{ partial "la4_inline.html" (dict "text" .) }}</span>{{- end }}
+    {{- with $role }}<span class="la4-memo__sign-role">{{ partial "la4_inline.html" (dict "text" .) }}</span>{{- end }}
+  </div>
+  {{- end }}
+</div>

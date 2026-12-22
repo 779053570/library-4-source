@@ -1,0 +1,29 @@
+{{- $inner := replace .Inner "\r\n" "\n" -}}
+<div class="la4-runtime" role="group">
+  <div class="la4-runtime__body">
+    {{- $inPanel := false -}}
+    {{- $panel := slice -}}
+    {{- range (split $inner "\n") -}}
+      {{- $line := strings.TrimSpace . -}}
+      {{- if eq $line "[panel]" -}}
+        {{- $inPanel = true -}}
+        {{- $panel = slice -}}
+      {{- else if eq $line "[/panel]" -}}
+        {{- $inPanel = false -}}
+        <div class="la4-runtime__panel">
+          {{- range $panel -}}
+          <div class="la4-runtime__panel-line">{{ partial "la4_inline.html" (dict "text" .) }}</div>
+          {{- end -}}
+        </div>
+        {{- $panel = slice -}}
+      {{- else if $inPanel -}}
+        {{- if $line -}}{{- $panel = $panel | append $line -}}{{- end -}}
+      {{- else if $line -}}
+        {{- partial "la4_runtime_line.html" (dict "line" $line) -}}
+      {{- else -}}
+        <div class="la4-runtime__gap" aria-hidden="true"></div>
+      {{- end -}}
+    {{- end -}}
+    <span class="la4-runtime__cursor" aria-hidden="true"></span>
+  </div>
+</div>

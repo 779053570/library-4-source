@@ -1,0 +1,9 @@
+{{- $text := .Get "text" | default "" -}}
+<div class="la4-impact" role="group">
+  {{- with $text }}
+  <div class="la4-impact__text">{{ partial "la4_inline.html" (dict "text" .) }}</div>
+  {{- end }}
+  {{- if strings.TrimSpace .Inner }}
+  <div class="la4-impact__caption">{{ partial "la4_block.html" (dict "html" .Inner) }}</div>
+  {{- end }}
+</div>

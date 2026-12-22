@@ -1,0 +1,5 @@
+{{- $text := .text | default "" -}}
+{{- $html := $text | markdownify -}}
+{{- $html = replaceRE `(?s)^\s*<p>(.*?)</p>\s*$` `${1}` $html -}}
+{{- $html = replaceRE `■+` `<span class="la4-redact">${0}</span>` $html -}}
+{{- return (safeHTML $html) -}}

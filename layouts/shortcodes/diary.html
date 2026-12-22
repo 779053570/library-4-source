@@ -1,0 +1,7 @@
+{{- $title := .Get "title" | default "" -}}
+<div class="la4-diary">
+  <div class="la4-diary__body">
+    {{- with $title }}<p class="la4-diary__title">{{ partial "la4_inline.html" (dict "text" .) }}</p>{{- end }}
+    {{ .Inner | markdownify }}
+  </div>
+</div>

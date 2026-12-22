@@ -1,0 +1,6 @@
+{{- $tone := .Get "tone" | default "" -}}
+{{- $title := .Get "title" | default "" -}}
+<div class="notice-clean la4-warning-box{{ with $tone }} la4-warning-box--{{ . }}{{ end }}">
+  <div class="notice-title">{{ partial "la4_inline.html" (dict "text" $title) }}</div>
+  <div class="notice-body">{{ .Inner | markdownify }}</div>
+</div>

@@ -1,0 +1,2 @@
+{{- $italic := eq (.Get "italic" | default "false") "true" -}}
+<div class="la4-small-text{{ if $italic }} la4-small-text--italic{{ end }}">{{ .Inner | markdownify }}</div>

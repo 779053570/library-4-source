@@ -1,0 +1,82 @@
+{{- $type := .Get "type" | default "" -}}
+{{- $date := .Get "date" | default "" -}}
+{{- $source := .Get "source" | default "" -}}
+{{- $place := .Get "place" | default "" -}}
+{{- $time := .Get "time" | default "" -}}
+{{- $status := .Get "status" | default "" -}}
+{{- $note := .Get "note" | default "" -}}
+{{- $variant := .Get "variant" | default "" -}}
+{{- $speakerList := slice -}}
+{{- range (split (.Get "speakers" | default "") ",") -}}
+  {{- $s := strings.TrimSpace . -}}
+  {{- if $s }}{{ $speakerList = $speakerList | append $s }}{{ end -}}
+{{- end -}}
+{{- $showHead := or $type $date $source $place $time $status $note -}}
+<div class="la4-transcript{{ with $variant }} la4-transcript--{{ . }}{{ end }}">
+  {{- if $showHead }}
+  <div class="la4-transcript__head">
+    <div class="la4-transcript__fields">
+      {{- with $type }}<div class="la4-tx-field"><span class="la4-tx-key">类型：</span><span class="la4-tx-val">{{ partial "la4_inline.html" (dict "text" .) }}</span></div>{{- end }}
+      {{- with $date }}<div class="la4-tx-field la4-tx-field--date"><span class="la4-tx-val">{{ partial "la4_inline.html" (dict "text" .) }}</span></div>{{- end }}
+      {{- with $source }}<div class="la4-tx-field"><span class="la4-tx-key">来源：</span><span class="la4-tx-val">{{ partial "la4_inline.html" (dict "text" .) }}</span></div>{{- end }}
+      {{- with $place }}<div class="la4-tx-field"><span class="la4-tx-key">地点：</span><span class="la4-tx-val">{{ partial "la4_inline.html" (dict "text" .) }}</span></div>{{- end }}
+      {{- with $note }}<div class="la4-tx-field"><span class="la4-tx-key">备注：</span><span class="la4-tx-val">{{ partial "la4_inline.html" (dict "text" .) }}</span></div>{{- end }}
+      {{- with $time }}<div class="la4-tx-field"><span class="la4-tx-key">时间：</span><span class="la4-tx-val">{{ partial "la4_inline.html" (dict "text" .) }}</span></div>{{- end }}
+      {{- with $status }}<div class="la4-tx-field"><span class="la4-tx-key">状态：</span><span class="la4-tx-val">{{ partial "la4_inline.html" (dict "text" .) }}</span></div>{{- end }}
+    </div>
+  </div>
+  <hr class="la4-transcript__rule">
+  {{- end }}
+  <div class="la4-transcript__body">
+    {{- range (split (replace .Inner "\r\n" "\n") "\n") -}}
+      {{- $line := strings.TrimSpace . -}}
+      {{- if $line -}}
+        {{- $speaker := "" -}}
+        {{- $sep := "" -}}
+        {{- $speech := $line -}}
+        {{- range $speakerList -}}
+          {{- if not $speaker -}}
+            {{- $prefix := printf "%s：" . -}}
+            {{- $prefixHalf := printf "%s:" . -}}
+            {{- $prefixSemi := printf "%s；" . -}}
+            {{- $prefixSemiHalf := printf "%s;" . -}}
+            {{- if hasPrefix $line $prefix -}}
+              {{- $speaker = . -}}{{- $sep = "：" -}}{{- $speech = strings.TrimPrefix $prefix $line -}}
+            {{- else if hasPrefix $line $prefixHalf -}}
+              {{- $speaker = . -}}{{- $sep = ":" -}}{{- $speech = strings.TrimPrefix $prefixHalf $line -}}
+            {{- else if hasPrefix $line $prefixSemi -}}
+              {{- $speaker = . -}}{{- $sep = "；" -}}{{- $speech = strings.TrimPrefix $prefixSemi $line -}}
+            {{- else if hasPrefix $line $prefixSemiHalf -}}
+              {{- $speaker = . -}}{{- $sep = ";" -}}{{- $speech = strings.TrimPrefix $prefixSemiHalf $line -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+        {{- if and (not $speaker) (not $speakerList) -}}
+          {{- $match := findRE `^[^\s：:；;]{1,12}[：:；;]` $line 1 -}}
+          {{- if $match -}}
+            {{- $m := index $match 0 -}}
+            {{- if hasSuffix $m "：" -}}{{- $sep = "：" -}}{{- else if hasSuffix $m ":" -}}{{- $sep = ":" -}}{{- else if hasSuffix $m "；" -}}{{- $sep = "；" -}}{{- else -}}{{- $sep = ";" -}}{{- end -}}
+            {{- $speaker = strings.TrimSuffix $sep $m -}}
+            {{- $speech = strings.TrimPrefix $m $line -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $isStage := and (or (hasPrefix $line "（") (hasPrefix $line "(")) (or (hasSuffix $line "）") (hasSuffix $line ")")) -}}
+        {{- $bracketed := and (or (hasPrefix $line "[") (hasPrefix $line "【")) (or (hasSuffix $line "]") (hasSuffix $line "】")) -}}
+        {{- $isSignal := and $bracketed (le (strings.RuneCount $line) 24) -}}
+        {{- $isLongBracket := and $bracketed (gt (strings.RuneCount $line) 24) -}}
+        {{- $isPlayback := and $bracketed (or (strings.Contains $line "正在播放") (strings.Contains $line "继续播放")) -}}
+        {{- if $speaker -}}
+          <p class="la4-transcript__line la4-transcript__line--speaker"><span class="la4-speaker">{{ $speaker }}{{ $sep }}</span><span class="la4-speech">{{ partial "la4_italic_parens.html" (dict "html" (partial "la4_inline.html" (dict "text" $speech))) }}</span></p>
+        {{- else if $isPlayback -}}
+          <p class="la4-transcript__line la4-transcript__line--playback">{{ partial "la4_inline.html" (dict "text" $line) }}</p>
+        {{- else if or $isStage $isLongBracket -}}
+          <p class="la4-transcript__line la4-transcript__line--stage">{{ partial "la4_inline.html" (dict "text" $line) }}</p>
+        {{- else if $isSignal -}}
+          <p class="la4-transcript__line la4-transcript__line--signal">{{ partial "la4_inline.html" (dict "text" $line) }}</p>
+        {{- else -}}
+          <p class="la4-transcript__line">{{ partial "la4_inline.html" (dict "text" $line) }}</p>
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  </div>
+</div>
